@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shreyansh Mangave // SOC Analyst</title>
+<style>
+:root{
+  --bg:#070b0a;
+  --panel:#0c1311;
+  --line:#16231f;
+  --green:#39ff9c;
+  --green-dim:#1f8f5e;
+  --cyan:#3fd6ff;
+  --amber:#ffb627;
+  --red:#ff4d5e;
+  --text:#c9d6d1;
+  --text-dim:#6f8580;
+  --mono: 'Share Tech Mono', 'JetBrains Mono', monospace;
+  --sans: 'Inter', -apple-system, sans-serif;
+}
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap');
+
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--sans);
+  overflow-x:hidden;
+  position:relative;
+  cursor: default;
+}
+
+/* ===== CRT / scanline overlay ===== */
+.crt-overlay{
+  position:fixed; inset:0; pointer-events:none; z-index:9999;
+  background:repeating-linear-gradient(0deg, rgba(0,0,0,0.18) 0px, rgba(0,0,0,0.18) 1px, transparent 1px, transparent 3px);
+  mix-blend-mode:overlay;
+  opacity:.5;
+}
+.vignette{
+  position:fixed; inset:0; pointer-events:none; z-index:9998;
+  background:radial-gradient(ellipse at center, transparent 40%, rgba(0,0,0,0.55) 100%);
+}
+.scan-line{
+  position:fixed; left:0; right:0; height:120px; z-index:9997; pointer-events:none;
+  background:linear-gradient(to bottom, transparent, rgba(57,255,156,0.04), transparent);
+  animation:scanmove 7s linear infinite;
+}
+@keyframes scanmove{0%{top:-120px}100%{top:100vh}}
+
+/* ===== Matrix canvas ===== */
+#matrix{position:fixed; inset:0; z-index:0; opacity:0.16;}
+
+/* ===== Boot screen ===== */
+#boot{
+  position:fixed; inset:0; background:#000; color:var(--green);
+  font-family:var(--mono); z-index:10000;
+  padding:40px; font-size:14px; line-height:1.7;
+  display:flex; flex-direction:column;
+}
+#boot .cursor-blink{animation:blink 1s step-end infinite;}
+@keyframes blink{50%{opacity:0}}
+#boot.hide{display:none;}
+
+/* ===== Layout shell ===== */
+.wrap{position:relative; z-index:1; max-width:980px; margin:0 auto; padding:0 28px;}
+header.topbar{
+  position:fixed; top:0; left:0; right:0; z-index:500;
+  background:rgba(7,11,10,0.85); backdrop-filter:blur(6px);
+  border-bottom:1px solid var(--line);
+}
+.topbar-inner{max-width:980px; margin:0 auto; padding:14px 28px; display:flex; justify-content:space-between; align-items:center;}
+.logo{font-family:var(--mono); color:var(--green); font-size:15px; letter-spacing:1px;}
+.logo .blip{display:inline-block; width:8px; height:8px; background:var(--green); border-radius:50%; margin-right:8px; box-shadow:0 0 8px var(--green); animation:pulse 1.6s infinite;}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+nav.cmdnav{display:flex; gap:22px; font-family:var(--mono); font-size:12.5px;}
+nav.cmdnav a{color:var(--text-dim); text-decoration:none; transition:color .2s;}
+nav.cmdnav a:hover{color:var(--green);}
+nav.cmdnav a::before{content:'$ '; color:var(--green-dim);}
+
+/* ===== Hero ===== */
+.hero{
+  min-height:100vh; display:flex; flex-direction:column; justify-content:center;
+  padding-top:90px;
+}
+.terminal-frame{
+  border:1px solid var(--line); background:rgba(12,19,17,0.6);
+  border-radius:6px; overflow:hidden; box-shadow:0 0 40px rgba(57,255,156,0.05);
+}
+.terminal-bar{
+  background:#0e1715; padding:9px 14px; display:flex; gap:7px; align-items:center;
+  border-bottom:1px solid var(--line);
+}
+.dot{width:10px; height:10px; border-radius:50%;}
+.dot.r{background:#ff5f57;} .dot.y{background:#febc2e;} .dot.g{background:#28c840;}
+.terminal-bar span{margin-left:10px; font-family:var(--mono); font-size:11px; color:var(--text-dim);}
+.terminal-body{padding:28px 30px 34px;}
+.prompt-line{font-family:var(--mono); color:var(--green-dim); font-size:13px; margin-bottom:6px;}
+h1.glitch-name{
+  font-family:var(--mono); font-size:clamp(34px,6vw,58px); color:var(--green);
+  letter-spacing:1px; position:relative; line-height:1.1; margin:6px 0 10px;
+}
+.role-line{font-family:var(--mono); font-size:clamp(15px,2.4vw,20px); color:var(--cyan); margin-bottom:18px; min-height:28px;}
+.role-line .typed-cursor{border-right:2px solid var(--cyan); animation:blink .8s step-end infinite;}
+.hero-desc{max-width:620px; color:var(--text-dim); font-size:15px; line-height:1.7; margin-bottom:26px;}
+.hero-desc b{color:var(--text);}
+.cta-row{display:flex; gap:14px; flex-wrap:wrap; margin-bottom:22px;}
+.btn{
+  font-family:var(--mono); font-size:13px; padding:11px 20px; border-radius:4px;
+  text-decoration:none; border:1px solid var(--green-dim); color:var(--green);
+  transition:all .2s; display:inline-flex; align-items:center; gap:8px;
+}
+.btn:hover{background:var(--green); color:#04130b; box-shadow:0 0 18px rgba(57,255,156,0.4);}
+.btn.ghost{border-color:var(--line); color:var(--text-dim);}
+.btn.ghost:hover{border-color:var(--cyan); color:var(--cyan); background:transparent; box-shadow:0 0 14px rgba(63,214,255,0.2);}
+.stat-strip{display:flex; gap:0; flex-wrap:wrap; border-top:1px solid var(--line); margin-top:6px;}
+.stat{flex:1; min-width:140px; padding:16px 0 0; border-right:1px solid var(--line);}
+.stat:last-child{border-right:none;}
+.stat .num{font-family:var(--mono); color:var(--green); font-size:22px;}
+.stat .lab{font-size:11px; color:var(--text-dim); text-transform:uppercase; letter-spacing:1px; margin-top:3px;}
+.scroll-hint{text-align:center; margin-top:34px; font-family:var(--mono); font-size:11px; color:var(--text-dim); letter-spacing:2px;}
+.scroll-hint span{display:block; animation:bob 1.8s ease-in-out infinite;}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+
+/* ===== Section generic ===== */
+section{padding:90px 0; position:relative;}
+.sec-head{display:flex; align-items:baseline; gap:14px; margin-bottom:38px;}
+.sec-head .tag{font-family:var(--mono); color:var(--green-dim); font-size:12px;}
+.sec-head h2{font-family:var(--mono); font-size:26px; color:var(--text); letter-spacing:.5px;}
+.sec-head::after{content:''; flex:1; height:1px; background:var(--line);}
+
+/* ===== Skills (nmap scan style) ===== */
+.scan-output{font-family:var(--mono); font-size:12.5px; color:var(--text-dim); margin-bottom:30px; line-height:1.8;}
+.scan-output .ok{color:var(--green);}
+.skill-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:16px;}
+.skill-card{
+  background:var(--panel); border:1px solid var(--line); border-radius:6px; padding:20px;
+  transition:transform .25s, border-color .25s, box-shadow .25s;
+}
+.skill-card:hover{transform:translateY(-4px); border-color:var(--green-dim); box-shadow:0 8px 30px rgba(0,0,0,0.4);}
+.skill-card .port{font-family:var(--mono); font-size:11px; color:var(--amber); margin-bottom:8px;}
+.skill-card h3{font-family:var(--mono); font-size:15px; color:var(--cyan); margin-bottom:10px;}
+.skill-card p{font-size:12.5px; color:var(--text-dim); line-height:1.6;}
+.bar{height:4px; background:var(--line); border-radius:2px; margin-top:14px; overflow:hidden;}
+.bar i{display:block; height:100%; background:linear-gradient(90deg,var(--green-dim),var(--green)); width:0; transition:width 1.4s cubic-bezier(.2,.8,.2,1);}
+
+/* ===== Experience / timeline as log ===== */
+.log{font-family:var(--mono); font-size:13px;}
+.log-entry{
+  display:grid; grid-template-columns:120px 1fr; gap:18px; padding:18px 0;
+  border-bottom:1px solid var(--line); opacity:0; transform:translateX(-12px);
+  transition:opacity .6s ease, transform .6s ease;
+}
+.log-entry.show{opacity:1; transform:translateX(0);}
+.log-time{color:var(--green-dim); font-size:12px; padding-top:3px;}
+.log-content h3{font-family:var(--sans); font-weight:600; color:var(--text); font-size:15.5px; margin-bottom:3px;}
+.log-content .org{color:var(--cyan); font-size:12.5px; margin-bottom:10px;}
+.log-content ul{margin:0; padding-left:18px; color:var(--text-dim); font-size:13px; line-height:1.8;}
+
+/* ===== Projects ===== */
+.proj-card{
+  background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:26px;
+  position:relative; overflow:hidden;
+}
+.proj-card::before{
+  content:''; position:absolute; top:0; left:0; right:0; height:2px;
+  background:linear-gradient(90deg,var(--green),var(--cyan)); transform:scaleX(0); transform-origin:left;
+  transition:transform .4s ease;
+}
+.proj-card:hover::before{transform:scaleX(1);}
+.proj-head{display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;}
+.proj-head h3{font-family:var(--mono); color:var(--green); font-size:17px;}
+.badge{font-family:var(--mono); font-size:10.5px; background:rgba(57,255,156,0.1); color:var(--green); padding:4px 10px; border-radius:20px; border:1px solid var(--green-dim);}
+.proj-card ul{padding-left:18px; color:var(--text-dim); font-size:13.5px; line-height:1.85;}
+.proj-tools{margin-top:16px; display:flex; gap:8px; flex-wrap:wrap;}
+.tool-chip{font-family:var(--mono); font-size:11px; color:var(--text-dim); border:1px solid var(--line); padding:4px 10px; border-radius:4px;}
+
+/* ===== Certs ===== */
+.cert-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:14px;}
+.cert-row{
+  display:flex; align-items:center; gap:14px; background:var(--panel); border:1px solid var(--line);
+  border-radius:6px; padding:16px 18px; transition:border-color .2s;
+}
+.cert-row:hover{border-color:var(--cyan);}
+.cert-icon{
+  width:34px; height:34px; flex:none; border-radius:50%; border:1px solid var(--green-dim);
+  display:flex; align-items:center; justify-content:center; font-family:var(--mono); color:var(--green); font-size:13px;
+}
+.cert-row .ct{font-size:13.5px; color:var(--text); font-weight:600;}
+.cert-row .cs{font-size:11.5px; color:var(--text-dim);}
+
+/* ===== Education ===== */
+.edu-card{background:var(--panel); border:1px solid var(--line); border-radius:6px; padding:22px 24px; margin-bottom:14px; display:flex; justify-content:space-between; gap:14px; flex-wrap:wrap;}
+.edu-card h3{font-size:15.5px; color:var(--text); margin-bottom:4px;}
+.edu-card .sch{color:var(--cyan); font-size:13px;}
+.edu-card .yr{font-family:var(--mono); color:var(--text-dim); font-size:12px; white-space:nowrap;}
+
+/* ===== Contact ===== */
+.contact-term{max-width:560px; margin:0 auto;}
+.field{margin-bottom:18px;}
+.field label{display:block; font-family:var(--mono); font-size:12px; color:var(--green-dim); margin-bottom:6px;}
+.field label::before{content:'> ';}
+.contact-links{display:flex; flex-direction:column; gap:14px; font-family:var(--mono); font-size:14px;}
+.contact-links a{color:var(--text); text-decoration:none; display:flex; align-items:center; gap:12px; padding:14px 16px; border:1px solid var(--line); border-radius:6px; transition:all .2s;}
+.contact-links a:hover{border-color:var(--green); color:var(--green); background:rgba(57,255,156,0.04); transform:translateX(4px);}
+.contact-links .ico{width:20px; text-align:center; color:var(--amber);}
+
+footer{text-align:center; padding:34px 0 50px; font-family:var(--mono); font-size:11px; color:var(--text-dim); border-top:1px solid var(--line);}
+
+/* ===== reveal on scroll ===== */
+.reveal{opacity:0; transform:translateY(18px); transition:opacity .7s ease, transform .7s ease;}
+.reveal.show{opacity:1; transform:translateY(0);}
+
+@media (max-width:680px){
+  nav.cmdnav{display:none;}
+  .stat-strip{flex-direction:column;}
+  .stat{border-right:none; border-bottom:1px solid var(--line); padding-bottom:14px;}
+}
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important;}
+}
+</style>
+</head>
+<body>
+
+<div id="boot">
+  <div id="boot-lines"></div>
+</div>
+
+<canvas id="matrix"></canvas>
+<div class="scan-line"></div>
+<div class="crt-overlay"></div>
+<div class="vignette"></div>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="logo"><span class="blip"></span>shreyansh@soc:~$</div>
+    <nav class="cmdnav">
+      <a href="#about">whoami</a>
+      <a href="#skills">skills</a>
+      <a href="#experience">log</a>
+      <a href="#projects">projects</a>
+      <a href="#certs">certs</a>
+      <a href="#contact">connect</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <section class="hero" id="about">
+    <div class="terminal-frame reveal">
+      <div class="terminal-bar">
+        <div class="dot r"></div><div class="dot y"></div><div class="dot g"></div>
+        <span>session — shreyansh@soc-bengaluru:~</span>
+      </div>
+      <div class="terminal-body">
+        <div class="prompt-line">$ whoami</div>
+        <h1 class="glitch-name" id="glitchName">SHREYANSH MANGAVE</h1>
+        <div class="role-line" id="typedRole"><span></span><span class="typed-cursor"></span></div>
+        <p class="hero-desc">
+          Cyber Security fresher with an <b>MCA (2025)</b>, trained in <b>CCNA</b> and <b>Linux</b>,
+          now building hands-on skills in networking, security fundamentals, and SOC operations.
+          Actively looking for an entry-level <b>SOC Analyst (L1)</b> or <b>Cyber Security Analyst</b> role
+          where I can put packet analysis, vulnerability scanning, and incident-response basics to work.
+        </p>
+        <div class="cta-row">
+          <a href="#contact" class="btn">&gt; initiate_contact()</a>
+          <a href="#projects" class="btn ghost">&gt; view_projects()</a>
+        </div>
+        <div class="stat-strip">
+          <div class="stat"><div class="num">2025</div><div class="lab">MCA Graduate</div></div>
+          <div class="stat"><div class="num">5+</div><div class="lab">Security Tools</div></div>
+          <div class="stat"><div class="num">CCNA</div><div class="lab">Networking Cert</div></div>
+          <div class="stat"><div class="num">L1</div><div class="lab">SOC Target Role</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-hint"><span>↓ scroll to continue session</span></div>
+  </section>
+
+  <section id="skills">
+    <div class="sec-head reveal"><span class="tag">02.</span><h2>nmap -sV --skills</h2></div>
+    <div class="scan-output reveal">
+      Starting scan on host SHREYANSH-MANGAVE...<br>
+      Discovered <span class="ok">5 open services</span>. Scan report below:
+    </div>
+    <div class="skill-grid">
+      <div class="skill-card reveal">
+        <div class="port">PORT 1/networking</div>
+        <h3>Networking</h3>
+        <p>TCP/IP, OSI Model, Subnetting, DNS, DHCP, HTTP/HTTPS, NAT, Ports & Protocols</p>
+        <div class="bar"><i data-w="88"></i></div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="port">PORT 2/routing-switching</div>
+        <h3>Routing &amp; Switching</h3>
+        <p>RIP, EIGRP (k-values), OSPF neighborship · VLAN, DTP, VTP, STP (BPDU Guard/Filter)</p>
+        <div class="bar"><i data-w="80"></i></div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="port">PORT 3/linux</div>
+        <h3>Linux</h3>
+        <p>File system &amp; permissions, user/group management, system monitoring (top, ps, df, free), cron jobs</p>
+        <div class="bar"><i data-w="85"></i></div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="port">PORT 4/security</div>
+        <h3>Cyber Security Core</h3>
+        <p>CIA Triad, Cyber Kill Chain, IDS/IPS, phishing, malware, MITM, DoS/DDoS, SQLi, XSS, zero-day, password attacks</p>
+        <div class="bar"><i data-w="82"></i></div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="port">PORT 5/tools</div>
+        <h3>Security Tools</h3>
+        <p>Wireshark, Nmap, Kali Linux, Burp Suite, Metasploit</p>
+        <div class="bar"><i data-w="78"></i></div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="port">PORT 6/programming</div>
+        <h3>Python &amp; SQL</h3>
+        <p>Python fundamentals, data structures, OOP · SQL joins, aggregate functions, normalization</p>
+        <div class="bar"><i data-w="75"></i></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="sec-head reveal"><span class="tag">03.</span><h2>cat experience.log</h2></div>
+    <div class="log">
+      <div class="log-entry">
+        <div class="log-time">2025 →<br>Present</div>
+        <div class="log-content">
+          <h3>Cyber Security Trainee</h3>
+          <div class="org">Networkers Home, Bengaluru</div>
+          <ul>
+            <li>Completed CCNA networking and Linux fundamentals training</li>
+            <li>Practicing IP addressing, subnetting, VLAN configuration, and routing labs</li>
+            <li>Learning ethical hacking fundamentals — reconnaissance and vulnerability scanning</li>
+            <li>Performing packet analysis and troubleshooting using Wireshark and Packet Tracer</li>
+            <li>Gaining exposure to SOC fundamentals, security monitoring, and incident response basics</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="sec-head reveal"><span class="tag">04.</span><h2>ls -la ./projects</h2></div>
+    <div class="proj-card reveal">
+      <div class="proj-head">
+        <h3>network_traffic_monitoring.pcap</h3>
+        <span class="badge">Wireshark</span>
+      </div>
+      <ul>
+        <li>Captured and analyzed live network packets to monitor real-time traffic behavior</li>
+        <li>Applied display filters for DNS, HTTP, and ICMP protocols to isolate specific traffic streams</li>
+        <li>Examined source/destination IPs, TTL values, and packet flags to understand traffic patterns</li>
+        <li>Identified DNS resolution failures and connectivity anomalies through packet-level inspection</li>
+      </ul>
+      <div class="proj-tools">
+        <span class="tool-chip">Wireshark</span>
+        <span class="tool-chip">DNS</span>
+        <span class="tool-chip">HTTP</span>
+        <span class="tool-chip">ICMP</span>
+        <span class="tool-chip">Packet Analysis</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="certs">
+    <div class="sec-head reveal"><span class="tag">05.</span><h2>verify --certificates</h2></div>
+    <div class="cert-grid">
+      <div class="cert-row reveal"><div class="cert-icon">✓</div><div><div class="ct">Deloitte – Cyber Job Simulation</div><div class="cs">Forage · Incident investigation, log analysis</div></div></div>
+      <div class="cert-row reveal"><div class="cert-icon">✓</div><div><div class="ct">SQL &amp; Relational Databases 101</div><div class="cs">IBM Developer Skills Network · July 2025</div></div></div>
+      <div class="cert-row reveal"><div class="cert-icon">✓</div><div><div class="ct">CCNA</div><div class="cs">Networking fundamentals</div></div></div>
+      <div class="cert-row reveal"><div class="cert-icon">✓</div><div><div class="ct">Linux</div><div class="cs">System administration basics</div></div></div>
+      <div class="cert-row reveal"><div class="cert-icon">✓</div><div><div class="ct">Python Essential Training</div><div class="cs">LinkedIn Learning</div></div></div>
+    </div>
+
+    <div class="sec-head reveal" style="margin-top:64px;"><span class="tag">06.</span><h2>cat education.txt</h2></div>
+    <div class="edu-card reveal">
+      <div><h3>Master of Computer Applications (MCA)</h3><div class="sch">VPIMSR, Sangli, Maharashtra</div></div>
+      <div class="yr">Aug 2023 – Jul 2025</div>
+    </div>
+    <div class="edu-card reveal">
+      <div><h3>Bachelor of Science in Computer Science</h3><div class="sch">Jaysingpur College, Jaysingpur, Maharashtra</div></div>
+      <div class="yr">Jul 2020 – Mar 2023</div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="sec-head reveal"><span class="tag">07.</span><h2>./connect --secure</h2></div>
+    <div class="contact-term reveal">
+      <div class="contact-links">
+        <a href="mailto:shreyanshmangave11@gmail.com"><span class="ico">✉</span> shreyanshmangave11@gmail.com</a>
+        <a href="tel:+918308592990"><span class="ico">☎</span> +91 8308592990</a>
+        <a href="https://linkedin.com/in/shreyansh-mangave" target="_blank"><span class="ico">in</span> linkedin.com/in/shreyansh-mangave</a>
+        <a href="#" id="locLink"><span class="ico">⌖</span> Bengaluru, Karnataka</a>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <div>root@shreyansh:~# echo "thanks for stopping by" — built with intent, not templates.</div>
+</footer>
+
+<script>
+// ---------- Matrix rain ----------
+const canvas = document.getElementById('matrix');
+const ctx = canvas.getContext('2d');
+function resize(){canvas.width=window.innerWidth; canvas.height=window.innerHeight;}
+resize(); window.addEventListener('resize', resize);
+const chars = "01アイウエオカキクケコサシスセソ".split("");
+const fontSize = 14;
+let columns, drops;
+function setupDrops(){
+  columns = Math.floor(canvas.width / fontSize);
+  drops = Array(columns).fill(1);
+}
+setupDrops();
+window.addEventListener('resize', setupDrops);
+function drawMatrix(){
+  ctx.fillStyle = "rgba(7,11,10,0.06)";
+  ctx.fillRect(0,0,canvas.width,canvas.height);
+  ctx.fillStyle = "#39ff9c";
+  ctx.font = fontSize + "px monospace";
+  for(let i=0;i<drops.length;i++){
+    const text = chars[Math.floor(Math.random()*chars.length)];
+    ctx.fillText(text, i*fontSize, drops[i]*fontSize);
+    if(drops[i]*fontSize > canvas.height && Math.random() > 0.975) drops[i]=0;
+    drops[i]++;
+  }
+}
+setInterval(drawMatrix, 50);
+
+// ---------- Boot sequence ----------
+const bootLines = [
+  "[ OK ] initializing kernel modules...",
+  "[ OK ] mounting /dev/secure...",
+  "[ OK ] loading network interfaces eth0, wlan0...",
+  "[ OK ] starting firewall daemon...",
+  "[ OK ] checking SOC monitoring services...",
+  "[ OK ] decrypting profile: shreyansh_mangave.pkg",
+  "[ OK ] verifying credentials... access granted",
+  "",
+  "Welcome. Launching portfolio interface_"
+];
+const bootEl = document.getElementById('boot-lines');
+let li = 0;
+function typeBoot(){
+  if(li < bootLines.length){
+    const div = document.createElement('div');
+    div.textContent = bootLines[li];
+    bootEl.appendChild(div);
+    li++;
+    setTimeout(typeBoot, li===bootLines.length ? 400 : 180);
+  } else {
+    setTimeout(()=>{
+      document.getElementById('boot').classList.add('hide');
+      document.body.style.cursor='default';
+      startTyped();
+    }, 350);
+  }
+}
+setTimeout(typeBoot, 250);
+
+// ---------- Typed role line ----------
+const roles = [
+  "SOC Analyst (L1) — Aspiring",
+  "Cyber Security Analyst — Fresher",
+  "Network Security Enthusiast",
+  "Packet Analyst @ Wireshark"
+];
+function startTyped(){
+  const span = document.querySelector('#typedRole span');
+  let r = 0, c = 0, deleting = false;
+  function tick(){
+    const word = roles[r];
+    if(!deleting){
+      span.textContent = word.slice(0, c+1); c++;
+      if(c === word.length){ deleting = true; setTimeout(tick, 1400); return; }
+    } else {
+      span.textContent = word.slice(0, c-1); c--;
+      if(c === 0){ deleting = false; r = (r+1)%roles.length; }
+    }
+    setTimeout(tick, deleting ? 35 : 65);
+  }
+  tick();
+}
+
+// ---------- Glitch name on hover ----------
+const glitchEl = document.getElementById('glitchName');
+const glitchChars = "!<>-_\\/[]{}—=+*^?#01";
+const originalName = glitchEl.textContent;
+glitchEl.addEventListener('mouseenter', ()=>{
+  let iterations = 0;
+  const interval = setInterval(()=>{
+    glitchEl.textContent = originalName.split("").map((ch,idx)=>{
+      if(ch===' ') return ' ';
+      if(idx < iterations) return originalName[idx];
+      return glitchChars[Math.floor(Math.random()*glitchChars.length)];
+    }).join("");
+    iterations += originalName.length / 12;
+    if(iterations >= originalName.length){
+      clearInterval(interval);
+      glitchEl.textContent = originalName;
+    }
+  }, 35);
+});
+
+// ---------- Scroll reveal ----------
+const revealEls = document.querySelectorAll('.reveal, .log-entry');
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.classList.add('show');
+      if(e.target.classList.contains('skill-card')){
+        e.target.querySelectorAll('.bar i').forEach(bar=>{
+          bar.style.width = bar.dataset.w + '%';
+        });
+      }
+    }
+  });
+},{threshold:0.15});
+revealEls.forEach(el=>io.observe(el));
+
+// also trigger skill bars when skill-grid itself comes in view (cards have .reveal too)
+document.querySelectorAll('.skill-card').forEach(c=>io.observe(c));
+</script>
+</body>
+</html>
