@@ -495,6 +495,167 @@
                         </div>
                     </div>
                 </div>
+
+                <!-- PROJECT 2: WEB APPLICATION PENETRATION TESTING LAB -->
+                <div class="project-card" style="margin-top: 40px;">
+                    <div class="project-card-glow pentest-glow"></div>
+                    <div class="project-grid">
+                        <div class="project-info">
+                            <div class="project-tag">Security Lab: Pentesting</div>
+                            <h3 class="project-title">Web Application Penetration Testing Lab</h3>
+                            <p class="project-desc">
+                                Built a controlled web application security testing environment using Kali Linux and DVWA to analyze web application protocols and mitigate vulnerabilities.
+                            </p>
+                            
+                            <h4 class="highlights-title"><i data-lucide="check-circle" class="title-icon"></i> Key Project Highlights</h4>
+                            <ul class="project-highlights">
+                                <li><span>Built a controlled web application security testing environment using Kali Linux and DVWA.</span></li>
+                                <li><span>Performed reconnaissance, host discovery, port scanning, and service enumeration using Nmap.</span></li>
+                                <li><span>Intercepted and analyzed HTTP requests and responses using Burp Suite.</span></li>
+                                <li><span>Practiced identifying common web vulnerabilities including SQL Injection, XSS, CSRF, and SSRF in a controlled lab.</span></li>
+                                <li><span>Analyzed security impact and documented findings with recommended mitigation approaches.</span></li>
+                            </ul>
+                            
+                            <div class="project-actions">
+                                <button class="btn btn-primary" id="openPentestDetails">
+                                    <i data-lucide="external-link"></i> View Lab Details
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="project-visualization">
+                            <div class="visualization-title">
+                                <i data-lucide="terminal"></i> INTERACTIVE EXPLOIT SCANNER &amp; ATTACK VECTOR SIMULATOR
+                            </div>
+                            
+                            <!-- Exploit Selection controls -->
+                            <div class="exploit-simulator-controls">
+                                <div class="simulator-field">
+                                    <label for="vulnSelect">Select Target Vulnerability:</label>
+                                    <select id="vulnSelect" class="cyber-select">
+                                        <option value="sqli">SQL Injection (SQLi)</option>
+                                        <option value="xss">Cross-Site Scripting (XSS)</option>
+                                        <option value="ssrf">Server-Side Request Forgery (SSRF)</option>
+                                    </select>
+                                </div>
+                                <div class="simulator-field">
+                                    <label for="payloadInput">Exploit Payload:</label>
+                                    <input type="text" id="payloadInput" class="cyber-input" readonly value="' UNION SELECT username, password FROM users --">
+                                </div>
+                                <button class="btn btn-primary btn-exploit" id="runExploitBtn">
+                                    <i data-lucide="shield-alert"></i> Run Exploit Attack
+                                </button>
+                            </div>
+                            
+                            <!-- Exploit Terminal Screen -->
+                            <div class="exploit-console-window">
+                                <div class="console-tab-header">
+                                    <span class="console-dot r"></span>
+                                    <span class="console-dot y"></span>
+                                    <span class="console-dot g"></span>
+                                    <span class="console-tab-title">kali-terminal://dvwa-exploit</span>
+                                    <span class="console-tab-status" id="exploitStatus">IDLE</span>
+                                </div>
+                                <div class="console-output-body" id="exploitConsoleBody">
+                                    <p class="term-line text-mute">[SYSTEM] Ready. Select a vulnerability payload above and click Run Exploit.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PROJECT 3: AWS CLOUD SECURITY FUNDAMENTALS LAB -->
+                <div class="project-card" style="margin-top: 40px;">
+                    <div class="project-card-glow aws-glow"></div>
+                    <div class="project-grid">
+                        <div class="project-info">
+                            <div class="project-tag">Cloud Lab: AWS Security</div>
+                            <h3 class="project-title">AWS Cloud Security Fundamentals Lab</h3>
+                            <p class="project-desc">
+                                Practiced cloud security and access management concepts inside an AWS environment to configure secure access and network controls.
+                            </p>
+                            
+                            <h4 class="highlights-title"><i data-lucide="check-circle" class="title-icon"></i> Key Project Highlights</h4>
+                            <ul class="project-highlights">
+                                <li><span>Practiced basic cloud security concepts using AWS IAM, EC2, S3, VPC, and Security Groups.</span></li>
+                                <li><span>Configured basic access control and least-privilege permissions.</span></li>
+                                <li><span>Applied basic cloud network security using Security Groups and VPC concepts.</span></li>
+                                <li><span>Practiced basic AWS security configuration and monitoring.</span></li>
+                                <li><span>Studied the AWS Shared Responsibility Model and cloud security best practices.</span></li>
+                            </ul>
+                            
+                            <div class="project-actions">
+                                <button class="btn btn-primary" id="openAWSDetails">
+                                    <i data-lucide="external-link"></i> View Cloud Config
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="project-visualization">
+                            <div class="visualization-title">
+                                <i data-lucide="cloud"></i> AWS ACCESS &amp; NETWORK POLICY VISUALIZER
+                            </div>
+                            
+                            <!-- Toggles for Security Settings -->
+                            <div class="aws-security-toggles">
+                                <div class="toggle-control-item">
+                                    <span>S3 Public Access Policy:</span>
+                                    <label class="aws-switch">
+                                        <input type="checkbox" id="s3PolicyToggle" checked>
+                                        <span class="aws-slider"></span>
+                                    </label>
+                                    <span class="toggle-status-txt text-green" id="s3ToggleText">BLOCK PUBLIC</span>
+                                </div>
+                                <div class="toggle-control-item">
+                                    <span>Security Group Rule (Port 22):</span>
+                                    <label class="aws-switch">
+                                        <input type="checkbox" id="sgPolicyToggle" checked>
+                                        <span class="aws-slider"></span>
+                                    </label>
+                                    <span class="toggle-status-txt text-green" id="sgToggleText">RESTRICTED SSH</span>
+                                </div>
+                                <div class="toggle-control-item">
+                                    <span>IAM Access Permission Policy:</span>
+                                    <label class="aws-switch">
+                                        <input type="checkbox" id="iamPolicyToggle" checked>
+                                        <span class="aws-slider"></span>
+                                    </label>
+                                    <span class="toggle-status-txt text-green" id="iamToggleText">LEAST PRIVILEGE</span>
+                                </div>
+                            </div>
+                            
+                            <!-- Block diagram representing infrastructure security -->
+                            <div class="aws-infrastructure-diagram">
+                                <div class="diagram-attacker-node node-disabled" id="diagramAttacker">
+                                    <i data-lucide="skull" class="attacker-icon"></i>
+                                    <span>Public Internet</span>
+                                </div>
+                                
+                                <div class="diagram-arrow-flow" id="diagramFlow"></div>
+                                
+                                <div class="diagram-aws-vpc">
+                                    <div class="vpc-border-label">AWS VPC (Private Network)</div>
+                                    <div class="vpc-resources-grid">
+                                        <div class="vpc-resource-item" id="ec2ResourceNode">
+                                            <i data-lucide="server" class="resource-icon"></i>
+                                            <span>EC2 Instance</span>
+                                        </div>
+                                        <div class="vpc-resource-item" id="s3ResourceNode">
+                                            <i data-lucide="database" class="resource-icon"></i>
+                                            <span>S3 Storage</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Overall posture display -->
+                            <div class="aws-overall-security-card secure" id="awsOverallStatusCard">
+                                <i data-lucide="shield-check" class="status-shield-icon"></i>
+                                <span id="awsOverallStatusText">INFRASTRUCTURE STATUS: SECURE</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
         </section>
 

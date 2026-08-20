@@ -30,6 +30,12 @@ document.addEventListener('DOMContentLoaded', () => {
     // 7. CONTACT FORM SIMULATOR
     initContactForm();
 
+    // 8. PENTEST LAB EXPLOIT SIMULATOR
+    initPentestSimulator();
+
+    // 9. AWS ACCESS & NETWORK POLICY VISUALIZER
+    initAWSSimulator();
+
 });
 
 /* ==========================================================================
@@ -578,5 +584,246 @@ function initContactForm() {
             setSubmitting(false);
         }
     });
+}
+
+/* ==========================================================================
+   8. PENTEST LAB EXPLOIT SIMULATOR
+   ========================================================================== */
+function initPentestSimulator() {
+    const vulnSelect = document.getElementById('vulnSelect');
+    const payloadInput = document.getElementById('payloadInput');
+    const runExploitBtn = document.getElementById('runExploitBtn');
+    const exploitStatus = document.getElementById('exploitStatus');
+    const exploitConsoleBody = document.getElementById('exploitConsoleBody');
+
+    if (!vulnSelect || !payloadInput || !runExploitBtn || !exploitStatus || !exploitConsoleBody) return;
+
+    // Exploit payloads dictionary
+    const payloads = {
+        sqli: "' UNION SELECT username, password FROM users --",
+        xss: "<script>alert('XSS_Session_Stolen')</script>",
+        ssrf: "http://169.254.169.254/latest/meta-data/"
+    };
+
+    // Change payload when select changes
+    vulnSelect.addEventListener('change', () => {
+        const val = vulnSelect.value;
+        payloadInput.value = payloads[val] || '';
+    });
+
+    // Run exploit execution sequence
+    runExploitBtn.addEventListener('click', () => {
+        const targetVuln = vulnSelect.value;
+        const currentPayload = payloadInput.value;
+
+        // Reset and start scanning state
+        exploitConsoleBody.innerHTML = '';
+        exploitStatus.textContent = 'RUNNING';
+        exploitStatus.style.borderColor = 'var(--cyber-red)';
+        exploitStatus.style.color = 'var(--cyber-red)';
+        runExploitBtn.disabled = true;
+        vulnSelect.disabled = true;
+
+        const printLine = (text, type = 'info') => {
+            const line = document.createElement('p');
+            line.className = 'term-line';
+            
+            const now = new Date();
+            const timeStr = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}:${String(now.getSeconds()).padStart(2, '0')}`;
+            let prefix = `<span class='text-mute'>[${timeStr}]</span> `;
+
+            if (type === 'success') {
+                prefix += "<span class='text-green'>[SUCCESS]</span> ";
+                line.style.color = 'var(--neon-green)';
+            } else if (type === 'warn') {
+                prefix += "<span class='text-red'>[WARN]</span> ";
+                line.style.color = 'var(--cyber-red)';
+            } else {
+                prefix += "<span class='text-blue'>[INFO]</span> ";
+                line.style.color = 'var(--electric-blue)';
+            }
+
+            line.innerHTML = `${prefix}${text}`;
+            exploitConsoleBody.appendChild(line);
+            exploitConsoleBody.scrollTop = exploitConsoleBody.scrollHeight;
+        };
+
+        // Simulated sequential execution
+        setTimeout(() => {
+            printLine(`Target selected: http://dvwa.local/vulnerabilities/${targetVuln}/`, 'info');
+        }, 300);
+
+        setTimeout(() => {
+            printLine("Executing reconnaissance phase...", 'info');
+        }, 1000);
+
+        setTimeout(() => {
+            printLine("Host discovery: 1 active host. Port scanning: Port 80 (HTTP) [OPEN].", 'info');
+        }, 2000);
+
+        setTimeout(() => {
+            printLine(`Injecting exploit payload: ${currentPayload}`, 'info');
+        }, 3200);
+
+        setTimeout(() => {
+            printLine("Burp Suite Intercept: Modifying request parameters...", 'info');
+        }, 4400);
+
+        setTimeout(() => {
+            if (targetVuln === 'sqli') {
+                printLine("SQL query executed: SELECT first_name, last_name FROM users WHERE user_id = '' UNION SELECT username, password FROM users --';", 'info');
+                setTimeout(() => {
+                    printLine("Vulnerability successfully exploited! Password hashes dumped:", 'success');
+                    printLine("admin : 5f4dcc3b5aa765d61d8327deb882cf99 (md5: password)", 'success');
+                    printLine("gordonb : 8e6014b8841029c7b9492160d5b27e8d (md5: abc)", 'success');
+                    finalizeExploit();
+                }, 1000);
+            } else if (targetVuln === 'xss') {
+                printLine("XSS Payload loaded into application parameter.", 'info');
+                setTimeout(() => {
+                    printLine("Stored Cross-Site Scripting attack executed!", 'success');
+                    printLine("Session cookie hijacked successfully: PHPSESSID=3b92ea98c4391ab64", 'success');
+                    finalizeExploit();
+                }, 1000);
+            } else if (targetVuln === 'ssrf') {
+                printLine("Making request to internal AWS server Metadata endpoint...", 'info');
+                setTimeout(() => {
+                    printLine("Vulnerability successfully exploited! Discovered AWS Role credential mappings:", 'success');
+                    printLine("AWS_ACCESS_KEY_ID: ASIAIOSFODNN7EXAMPLE", 'success');
+                    printLine("AWS_SECRET_ACCESS_KEY: wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY", 'success');
+                    finalizeExploit();
+                }, 1000);
+            }
+        }, 5600);
+
+        function finalizeExploit() {
+            exploitStatus.textContent = 'DONE';
+            exploitStatus.style.borderColor = 'var(--neon-green)';
+            exploitStatus.style.color = 'var(--neon-green)';
+            runExploitBtn.disabled = false;
+            vulnSelect.disabled = false;
+        }
+    });
+
+    // View Details Click Alert
+    const openPentestDetails = document.getElementById('openPentestDetails');
+    if (openPentestDetails) {
+        openPentestDetails.addEventListener('click', () => {
+            alert("Web Application Penetration Testing Lab Details:\n- Kali Linux VM & DVWA container hosting environment.\n- Conducted Nmap scanning: host mapping, service detection, OS enumeration.\n- Utilized Burp Suite proxy for request manipulation, repeater tests, and intruder fuzzing.\n- Explored SQLi query manipulation, stored XSS script injection, CSRF forgery, and metadata server request routing.");
+        });
+    }
+}
+
+/* ==========================================================================
+   9. AWS ACCESS & NETWORK POLICY VISUALIZER
+   ========================================================================== */
+function initAWSSimulator() {
+    const s3PolicyToggle = document.getElementById('s3PolicyToggle');
+    const sgPolicyToggle = document.getElementById('sgPolicyToggle');
+    const iamPolicyToggle = document.getElementById('iamPolicyToggle');
+    
+    const s3ToggleText = document.getElementById('s3ToggleText');
+    const sgToggleText = document.getElementById('sgToggleText');
+    const iamToggleText = document.getElementById('iamToggleText');
+
+    const diagramAttacker = document.getElementById('diagramAttacker');
+    const diagramFlow = document.getElementById('diagramFlow');
+    const ec2ResourceNode = document.getElementById('ec2ResourceNode');
+    const s3ResourceNode = document.getElementById('s3ResourceNode');
+
+    const awsOverallStatusCard = document.getElementById('awsOverallStatusCard');
+    const awsOverallStatusText = document.getElementById('awsOverallStatusText');
+
+    if (!s3PolicyToggle || !sgPolicyToggle || !iamPolicyToggle || !s3ToggleText || !sgToggleText || !iamToggleText ||
+        !diagramAttacker || !diagramFlow || !ec2ResourceNode || !s3ResourceNode || !awsOverallStatusCard || !awsOverallStatusText) return;
+
+    function updateAWSDiagram() {
+        const isS3Secure = s3PolicyToggle.checked;
+        const isSGSecure = sgPolicyToggle.checked;
+        const isIAMSecure = iamPolicyToggle.checked;
+
+        // 1. Update status text labels for toggles
+        if (isS3Secure) {
+            s3ToggleText.textContent = "BLOCK PUBLIC";
+            s3ToggleText.className = "toggle-status-txt text-green";
+            s3ResourceNode.className = "vpc-resource-item secure";
+        } else {
+            s3ToggleText.textContent = "PUBLIC ACCESS";
+            s3ToggleText.className = "toggle-status-txt text-red";
+            s3ResourceNode.className = "vpc-resource-item vulnerable";
+        }
+
+        if (isSGSecure) {
+            sgToggleText.textContent = "RESTRICTED SSH";
+            sgToggleText.className = "toggle-status-txt text-green";
+            ec2ResourceNode.className = "vpc-resource-item secure";
+        } else {
+            sgToggleText.textContent = "OPEN PORT 22";
+            sgToggleText.className = "toggle-status-txt text-red";
+            ec2ResourceNode.className = "vpc-resource-item vulnerable";
+        }
+
+        if (isIAMSecure) {
+            iamToggleText.textContent = "LEAST PRIVILEGE";
+            iamToggleText.className = "toggle-status-txt text-green";
+        } else {
+            iamToggleText.textContent = "ADMIN FULL ACCESS";
+            iamToggleText.className = "toggle-status-txt text-red";
+        }
+
+        // 2. Count active vulnerabilities
+        let secureCount = 0;
+        if (isS3Secure) secureCount++;
+        if (isSGSecure) secureCount++;
+        if (isIAMSecure) secureCount++;
+
+        // 3. Update diagram state and flow animation based on vulnerabilities
+        const iconEl = awsOverallStatusCard.querySelector('i');
+        if (secureCount === 3) {
+            // Fully Secure
+            awsOverallStatusCard.className = "aws-overall-security-card secure";
+            awsOverallStatusText.textContent = "INFRASTRUCTURE STATUS: SECURE";
+            if (iconEl) iconEl.setAttribute('data-lucide', 'shield-check');
+            
+            diagramAttacker.className = "diagram-attacker-node node-disabled";
+            diagramFlow.className = "diagram-arrow-flow";
+        } else if (secureCount === 2) {
+            // Warning State (1 vulnerability)
+            awsOverallStatusCard.className = "aws-overall-security-card warning";
+            awsOverallStatusText.textContent = "INFRASTRUCTURE STATUS: DEVIATION / WARNING";
+            if (iconEl) iconEl.setAttribute('data-lucide', 'shield-alert');
+            
+            diagramAttacker.className = "diagram-attacker-node node-active";
+            diagramFlow.className = "diagram-arrow-flow";
+        } else {
+            // Compromised State (2+ vulnerabilities)
+            awsOverallStatusCard.className = "aws-overall-security-card compromised";
+            awsOverallStatusText.textContent = "INFRASTRUCTURE STATUS: COMPROMISED / EXPOSED";
+            if (iconEl) iconEl.setAttribute('data-lucide', 'shield-off');
+            
+            diagramAttacker.className = "diagram-attacker-node node-active";
+            diagramFlow.className = "diagram-arrow-flow flow-compromised";
+        }
+
+        if (window.lucide) {
+            lucide.createIcons();
+        }
+    }
+
+    // Attach click listeners to toggles
+    s3PolicyToggle.addEventListener('change', updateAWSDiagram);
+    sgPolicyToggle.addEventListener('change', updateAWSDiagram);
+    iamPolicyToggle.addEventListener('change', updateAWSDiagram);
+
+    // Initial setup run
+    updateAWSDiagram();
+
+    // View Details Click Alert
+    const openAWSDetails = document.getElementById('openAWSDetails');
+    if (openAWSDetails) {
+        openAWSDetails.addEventListener('click', () => {
+            alert("AWS Security Fundamentals Lab Details:\n- Configuration of AWS IAM groups, policy mappings, roles, and MFA.\n- Hardening of Amazon EC2 instance nodes via security groups and subnetting.\n- Applied Private S3 storage buckets with strict bucket policies and Public Access Blocks.\n- Evaluated security rules matching the AWS Shared Responsibility Model.");
+        });
+    }
 }
 
