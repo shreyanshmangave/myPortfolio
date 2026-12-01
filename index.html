@@ -3,35 +3,45 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Shreyansh Shantisagar Mangave | Cyber Security Portfolio</title>
-    <meta name="description" content="Portfolio of Shreyansh Shantisagar Mangave, Cyber Security Trainee and SOC Analyst L1 Aspirant. Specializing in Network Security, SIEM, Splunk, and Wireshark.">
-    <meta name="keywords" content="Cyber Security, SOC Analyst, Network Security, Shreyansh Mangave, Bengaluru, Wireshark, Splunk, CCNA, Linux, Portfolio">
+    <title>Shreyansh Shantisagar Mangave | Technical Support Engineer &amp; Cybersecurity Portfolio</title>
+    <meta name="description" content="Portfolio of Shreyansh Shantisagar Mangave — Technical Support Engineer transitioning into Cybersecurity (SOC Analyst L1, Cybersecurity Analyst, Security Operations Analyst). MCA graduate with CEH, CPENT, CCNA, AWS Certified, Splunk (SIEM), Wireshark, and ITIL incident management experience in Pune, Maharashtra.">
+    <meta name="keywords" content="Shreyansh Shantisagar Mangave, Shreyansh Mangave, SOC Analyst L1, Cybersecurity Analyst, Security Operations Analyst, Information Security Analyst, Technical Support Engineer, Pune, CEH, CPENT, CCNA, AWS Certified, Splunk SIEM, Wireshark, ITIL, MCA">
     <meta name="author" content="Shreyansh Shantisagar Mangave">
-    
+    <meta name="robots" content="index, follow">
+
+    <!-- Open Graph / Social Metadata -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Shreyansh Shantisagar Mangave | Technical Support Engineer &amp; Cybersecurity Portfolio">
+    <meta property="og:description" content="Technical Support Engineer with ITIL, networking, and Windows administration experience transitioning into SOC Analyst L1 &amp; Cybersecurity Analyst roles. Certified in CEH, CPENT, CCNA, and AWS.">
+    <meta property="og:locale" content="en_IN">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Shreyansh Shantisagar Mangave | Cybersecurity &amp; SOC L1 Portfolio">
+    <meta name="twitter:description" content="ITIL Technical Support Engineer transitioning into SOC Analyst L1 &amp; Cybersecurity Analyst roles. Skilled in Wireshark, Splunk (SIEM), Nmap, Linux, Networking (CCNA), and AWS Security.">
+
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@400;600;800;900&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
-    
+
     <!-- Custom CSS -->
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <!-- PREMIUM CYBER BACKGROUND: grid + ambient glow -->
+    <!-- CYBER BACKGROUND: grid + ambient glow -->
     <div class="cyber-background" aria-hidden="true"></div>
 
-    <!-- CUSTOM CURSOR -->
-    <div class="custom-cursor" id="customCursor"></div>
-    <div class="custom-cursor-glow" id="customCursorGlow"></div>
+    <!-- AMBIENT CURSOR GLOW -->
+    <div class="custom-cursor" id="customCursor" aria-hidden="true"></div>
+    <div class="custom-cursor-glow" id="customCursorGlow" aria-hidden="true"></div>
 
-    <!-- SCANLINES / MATRIX BACKGROUND GLITCH -->
-    <div class="scanlines"></div>
+    <!-- SUBTLE SCANLINES -->
+    <div class="scanlines" aria-hidden="true"></div>
 
     <!-- 3D WEBGL CANVAS -->
-    <canvas id="cyberCanvas"></canvas>
+    <canvas id="cyberCanvas" aria-hidden="true"></canvas>
 
-    <!-- LOADING SCREEN -->
-    <div id="loader" class="loader-container">
+    <!-- FAST INITIALIZATION OVERLAY -->
+    <div id="loader" class="loader-container" aria-hidden="true">
         <div class="loader-content">
             <div class="loader-terminal">
                 <div class="terminal-header">
@@ -41,10 +51,9 @@
                     <span class="terminal-title">sec_boot.sh</span>
                 </div>
                 <div class="terminal-body" id="loaderTerminalBody">
-                    <p class="term-line"><span class="term-prompt">shreyansh@soc-node:~$</span> ./initialize_portfolio.sh</p>
-                    <p class="term-line text-green">[OK] Loaded kernel modules...</p>
-                    <p class="term-line text-green">[OK] Verified network protocol stack (TCP/IP)...</p>
-                    <p class="term-line text-blue">[INFO] Initializing WebGL 3D ambient space...</p>
+                    <p class="term-line"><span class="term-prompt">shreyansh@soc-pune:~$</span> ./initialize_portfolio.sh</p>
+                    <p class="term-line text-green">[OK] Loaded network &amp; ITIL telemetry modules...</p>
+                    <p class="term-line text-blue">[INFO] Initializing SOC Analyst L1 portfolio...</p>
                 </div>
             </div>
             <div class="loader-bar-wrapper">
@@ -59,24 +68,25 @@
     <!-- HEADER / NAVIGATION -->
     <header class="navbar" id="navbar">
         <div class="nav-container">
-            <a href="#home" class="nav-logo">
+            <a href="#home" class="nav-logo" aria-label="Shreyansh Mangave Home">
                 <span class="logo-accent">&lt;</span>SHREYANSH<span class="logo-accent">.M /&gt;</span>
             </a>
-            <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="navLinks">
                 <span class="bar"></span>
                 <span class="bar"></span>
                 <span class="bar"></span>
             </button>
-            <nav class="nav-links" id="navLinks">
+            <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
                 <a href="#home" class="nav-link active">Home</a>
                 <a href="#about" class="nav-link">About</a>
                 <a href="#skills" class="nav-link">Skills</a>
-                <a href="#project" class="nav-link">Project</a>
+                <a href="#experience" class="nav-link">Experience</a>
+                <a href="#projects" class="nav-link">Projects</a>
                 <a href="#certifications" class="nav-link">Certifications</a>
                 <a href="#education" class="nav-link">Education</a>
-                <a href="#contact" class="nav-link">Contact</a>
+                <a href="#resume" class="nav-link">Resume</a>
                 <a href="#contact" class="nav-cta-btn">
-                    <i data-lucide="send"></i> Send Message
+                    <i data-lucide="send"></i> Contact
                 </a>
             </nav>
         </div>
@@ -85,39 +95,42 @@
     <!-- MAIN PORTFOLIO SECTIONS -->
     <main>
 
-        <!-- HERO SECTION -->
+        <!-- 1. HERO SECTION -->
         <section id="home" class="hero-section">
             <div class="hero-container container">
                 <div class="hero-content">
                     <div class="status-indicator">
                         <span class="pulse-dot"></span>
-                        <span class="status-text">SYSTEM SECURE &bull; ACTIVE THREAT MONITORING</span>
+                        <span class="status-text">PUNE, INDIA &bull; OPEN TO SOC ANALYST L1 &amp; CYBERSECURITY ROLES</span>
                     </div>
-                    
+
                     <div class="hero-identity" aria-label="Operator identity">
-                        <p class="hero-command"><span>shreyansh@soc-bengaluru:~$</span> whoami</p>
-                        <h1 class="hero-name-terminal">SHREYANSH <span>MANGAVE</span></h1>
+                        <p class="hero-command"><span>shreyansh@soc-pune:~$</span> whoami</p>
+                        <h1 class="hero-name-terminal">SHREYANSH SHANTISAGAR <span>MANGAVE</span></h1>
                         <div class="hero-identity-line" aria-hidden="true">
                             <span class="identity-pulse"></span>
-                            <span>OPERATOR PROFILE LOADED</span>
+                            <span>TECHNICAL SUPPORT ENGINEER &rarr; CYBERSECURITY &amp; SOC OPERATIONS</span>
                         </div>
                     </div>
-                    
+
                     <p class="hero-subtitle">
-                        I am Shreyansh Mangave, a Cyber Security Trainee with hands-on knowledge of networking, SIEM fundamentals, packet analysis, Linux, and SOC operations.
+                        Technical Support Engineer with hands-on experience in Windows troubleshooting, network connectivity diagnostics, ITIL incident &amp; change ticketing, and SLA-driven resolution. MCA graduate backed by <strong>CEH</strong>, <strong>CPENT</strong>, <strong>CCNA</strong>, and <strong>AWS</strong> foundations, transitioning into <strong>SOC Analyst L1</strong> and <strong>Cybersecurity Analyst</strong> roles.
                     </p>
-                    
-                    <div class="typing-container">
-                        <span class="typing-prefix">> </span>
+
+                    <div class="typing-container" aria-live="polite">
+                        <span class="typing-prefix">&gt; Target Role: </span>
                         <span class="typing-text" id="typingText"></span>
                         <span class="typing-cursor">|</span>
                     </div>
-                    
+
                     <div class="hero-actions">
-                        <a href="#skills" class="btn btn-primary">
-                            <i data-lucide="cpu"></i> View My Skills
+                        <a href="assets/Shreyansh_Mangave_Resume.pdf" download="Shreyansh_Mangave_Resume.pdf" class="btn btn-primary" aria-label="Download Shreyansh Mangave Resume PDF">
+                            <i data-lucide="download"></i> Download Resume
                         </a>
-                        <a href="#contact" class="btn btn-secondary">
+                        <a href="assets/Shreyansh_Mangave_Resume.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" aria-label="View Shreyansh Mangave Resume PDF in new tab">
+                            <i data-lucide="file-text"></i> View Resume
+                        </a>
+                        <a href="#contact" class="btn btn-tertiary">
                             <i data-lucide="mail"></i> Contact Me
                         </a>
                     </div>
@@ -129,7 +142,7 @@
                             <span class="dot red"></span>
                             <span class="dot yellow"></span>
                             <span class="dot green"></span>
-                            <span class="terminal-title">security_monitor.log</span>
+                            <span class="terminal-title">soc_telemetry.log</span>
                             <span class="terminal-status">LIVE</span>
                         </div>
                         <div class="terminal-body" id="heroTerminalLogs">
@@ -138,25 +151,26 @@
                     </div>
                 </div>
             </div>
-            
+
             <div class="scroll-down-hint">
                 <a href="#about" aria-label="Scroll to About Section">
                     <span class="mouse-icon">
                         <span class="wheel"></span>
                     </span>
-                    <span class="scroll-text">DECRYPT DOWN</span>
+                    <span class="scroll-text">EXPLORE PROFILE</span>
                 </a>
             </div>
         </section>
 
-        <!-- ABOUT SECTION -->
+        <!-- 2. ABOUT SECTION -->
         <section id="about" class="about-section sec-padding">
             <div class="container">
                 <div class="section-header center-align">
-                    <h2 class="section-title text-glitch" data-text="ABOUT ME">ABOUT ME</h2>
+                    <h2 class="section-title" data-text="ABOUT ME">ABOUT ME</h2>
+                    <p class="section-subtitle-text">Bridging Enterprise Technical Support &amp; Security Operations</p>
                     <div class="title-underline"></div>
                 </div>
-                
+
                 <div class="about-grid">
                     <div class="about-visual">
                         <div class="avatar-radar-wrapper">
@@ -165,51 +179,59 @@
                             <div class="radar-circle rc3"></div>
                             <div class="radar-sweep"></div>
                             <div class="avatar-frame">
-                                <img src="assets/profile-avatar.svg" id="profileImg" alt="Shreyansh Shantisagar Mangave" class="avatar-img">
+                                <img src="assets/profile-avatar.svg" id="profileImg" alt="Shreyansh Shantisagar Mangave — Technical Support Engineer and Cybersecurity Analyst profile badge" class="avatar-img">
                             </div>
                         </div>
                     </div>
-                    
+
                     <div class="about-info">
-                        <h3 class="about-subtitle">Cyber Security Trainee &amp; SOC Analyst L1 Aspirant</h3>
+                        <h3 class="about-subtitle">Technical Support Engineer Transitioning into Cybersecurity</h3>
                         <p class="about-desc">
-                            I am a Cyber Security fresher with a Master of Computer Applications completed in 2025. I have completed training in CCNA and Linux, and I am currently building advanced cybersecurity skills. My interests include SOC operations, SIEM monitoring, network security, packet analysis, incident response, threat detection, and vulnerability assessment.
+                            I am a <strong>Technical Support Engineer</strong> at Nabla Infotech Pvt. Ltd. (Payroll: Evision Technolab Pvt. Ltd.) in Pune and a <strong>Master of Computer Applications (MCA)</strong> graduate. My day-to-day work focuses on end-user support, Windows administration, LAN/Wi-Fi connectivity diagnostics, account access management, and ITIL-aligned ticket resolution under strict SLA targets.
                         </p>
                         <p class="about-desc">
-                            I am actively seeking an entry-level opportunity as a <strong>SOC Analyst L1, Cyber Security Analyst, Network Engineer, NOC Engineer, or Security Operations Associate</strong> in Bengaluru or remote roles where I can contribute to threat detection and mitigation.
+                            Building on my IT operations foundation and certifications in <strong>CEH</strong>, <strong>CPENT</strong>, <strong>CCNA</strong>, and <strong>AWS</strong>, my career objective is to contribute as a <strong>SOC Analyst L1, Cybersecurity Analyst, Security Operations Analyst, or Information Security Analyst</strong>. I bring practical troubleshooting discipline, structured escalation habits, strong communication, and full comfort with rotational shifts and 24/7 operational environments.
                         </p>
-                        
+
                         <div class="badge-grid">
+                            <div class="cyber-badge">
+                                <div class="badge-glow"></div>
+                                <i data-lucide="briefcase" class="badge-icon"></i>
+                                <div class="badge-info">
+                                    <span class="badge-title">Current Role</span>
+                                    <span class="badge-val">Technical Support Eng.</span>
+                                </div>
+                            </div>
                             <div class="cyber-badge">
                                 <div class="badge-glow"></div>
                                 <i data-lucide="graduation-cap" class="badge-icon"></i>
                                 <div class="badge-info">
-                                    <span class="badge-title">MCA Graduate</span>
-                                    <span class="badge-val">2025</span>
+                                    <span class="badge-title">Education</span>
+                                    <span class="badge-val">MCA Graduate (2025)</span>
                                 </div>
                             </div>
                             <div class="cyber-badge">
                                 <div class="badge-glow"></div>
-                                <i data-lucide="network" class="badge-icon"></i>
+                                <i data-lucide="shield-check" class="badge-icon"></i>
                                 <div class="badge-info">
-                                    <span class="badge-title">CCNA Trained</span>
-                                    <span class="badge-val">Networkers Home</span>
+                                    <span class="badge-title">Security &amp; Network</span>
+                                    <span class="badge-val">CEH &bull; CPENT &bull; CCNA</span>
                                 </div>
                             </div>
                             <div class="cyber-badge">
                                 <div class="badge-glow"></div>
-                                <i data-lucide="terminal" class="badge-icon"></i>
+                                <i data-lucide="cloud" class="badge-icon"></i>
                                 <div class="badge-info">
-                                    <span class="badge-title">Linux Skilled</span>
-                                    <span class="badge-val">SysOps &amp; Command Line</span>
+                                    <span class="badge-title">SIEM &amp; Cloud</span>
+                                    <span class="badge-val">Splunk &bull; AWS Certified</span>
                                 </div>
                             </div>
                             <div class="cyber-badge">
                                 <div class="badge-glow"></div>
-                                <i data-lucide="shield" class="badge-icon"></i>
+                                <i data-lucide="clock" class="badge-icon"></i>
                                 <div class="badge-info">
-                                    <span class="badge-title">SOC Aspirant</span>
-                                    <span class="badge-val">SIEM &amp; Wireshark</span>
+                                    <span class="badge-title">Shift Readiness</span>
+                                    <span class="badge-val">24/7 &amp; Rotational Shifts</span>
                                 </div>
                             </div>
                             <div class="cyber-badge location-badge">
@@ -217,7 +239,7 @@
                                 <i data-lucide="map-pin" class="badge-icon"></i>
                                 <div class="badge-info">
                                     <span class="badge-title">Location</span>
-                                    <span class="badge-val">Bengaluru, India</span>
+                                    <span class="badge-val">Pune, Maharashtra</span>
                                 </div>
                             </div>
                         </div>
@@ -226,187 +248,191 @@
             </div>
         </section>
 
-        <!-- SKILLS SECTION -->
+        <!-- 3. SKILLS SECTION -->
         <section id="skills" class="skills-section sec-padding">
             <div class="container">
                 <div class="section-header center-align">
-                    <h2 class="section-title text-glitch" data-text="TECHNICAL SKILLS">TECHNICAL SKILLS</h2>
-                    <p class="section-subtitle-text">Analyzed Capabilities &amp; System Hardening Knowledge</p>
+                    <h2 class="section-title" data-text="SKILLS &amp; TOOLS">SKILLS &amp; TOOLS</h2>
+                    <p class="section-subtitle-text">Cybersecurity, Networking, ITIL Operations &amp; Systems Administration</p>
                     <div class="title-underline"></div>
                 </div>
-                
+
+                <!-- Interactive Skill Filter -->
+                <div class="skill-filter-bar" role="tablist" aria-label="Filter skill categories">
+                    <button class="skill-filter-btn active" data-filter="all" role="tab" aria-selected="true">All Domains</button>
+                    <button class="skill-filter-btn" data-filter="security" role="tab" aria-selected="false">Cybersecurity &amp; Tools</button>
+                    <button class="skill-filter-btn" data-filter="networking" role="tab" aria-selected="false">Networking</button>
+                    <button class="skill-filter-btn" data-filter="support" role="tab" aria-selected="false">ITIL &amp; Support</button>
+                    <button class="skill-filter-btn" data-filter="systems" role="tab" aria-selected="false">Systems, Cloud &amp; Virtualization</button>
+                </div>
+
                 <div class="skills-grid">
-                    
+
+                    <!-- Security -->
+                    <div class="skill-category-card" data-category="security">
+                        <div class="card-accent"></div>
+                        <div class="card-header">
+                            <i data-lucide="shield-check" class="cat-icon text-red"></i>
+                            <h3>Cybersecurity &amp; SOC</h3>
+                        </div>
+                        <p class="skill-cat-summary">Threat monitoring, endpoint protection, reconnaissance, and web security fundamentals.</p>
+                        <div class="skill-pills">
+                            <span class="skill-pill pill-red">Splunk (SIEM)</span>
+                            <span class="skill-pill pill-red">Nmap</span>
+                            <span class="skill-pill pill-red">OWASP Top 10</span>
+                            <span class="skill-pill pill-red">Endpoint Security</span>
+                            <span class="skill-pill pill-red">Antivirus</span>
+                            <span class="skill-pill pill-red">Access Control</span>
+                            <span class="skill-pill pill-red">Firewall Basics</span>
+                        </div>
+                    </div>
+
                     <!-- Networking -->
-                    <div class="skill-category-card">
+                    <div class="skill-category-card" data-category="networking">
                         <div class="card-accent"></div>
                         <div class="card-header">
                             <i data-lucide="network" class="cat-icon text-blue"></i>
                             <h3>Networking</h3>
                         </div>
-                        <div class="skills-list">
-                            <div class="skill-item">
-                                <div class="skill-meta"><span>TCP/IP &amp; OSI Model</span><span class="skill-percent">90%</span></div>
-                                <div class="skill-bar"><div class="skill-progress" style="--width: 90%; background: var(--electric-blue);"></div></div>
-                            </div>
-                            <div class="skill-item">
-                                <div class="skill-meta"><span>Subnetting &amp; IP Addressing</span><span class="skill-percent">85%</span></div>
-                                <div class="skill-bar"><div class="skill-progress" style="--width: 85%; background: var(--electric-blue);"></div></div>
-                            </div>
-                            <div class="skill-item">
-                                <div class="skill-meta"><span>DNS, DHCP, HTTP/S Protocols</span><span class="skill-percent">90%</span></div>
-                                <div class="skill-bar"><div class="skill-progress" style="--width: 90%; background: var(--electric-blue);"></div></div>
-                            </div>
-                            <div class="skill-item">
-                                <div class="skill-meta"><span>ACL &amp; NAT Configuration</span><span class="skill-percent">80%</span></div>
-                                <div class="skill-bar"><div class="skill-progress" style="--width: 80%; background: var(--electric-blue);"></div></div>
-                            </div>
-                            <div class="skill-item">
-                                <div class="skill-meta"><span>VLAN &amp; Routing Basics</span><span class="skill-percent">80%</span></div>
-                                <div class="skill-bar"><div class="skill-progress" style="--width: 80%; background: var(--electric-blue);"></div></div>
-                            </div>
+                        <p class="skill-cat-summary">Core network architecture, protocol analysis, traffic inspection, and connectivity troubleshooting.</p>
+                        <div class="skill-pills">
+                            <span class="skill-pill pill-blue">TCP/IP</span>
+                            <span class="skill-pill pill-blue">DNS &amp; DHCP</span>
+                            <span class="skill-pill pill-blue">LAN &amp; Wi-Fi</span>
+                            <span class="skill-pill pill-blue">VLAN &amp; Subnetting</span>
+                            <span class="skill-pill pill-blue">Routing &amp; Switching</span>
+                            <span class="skill-pill pill-blue">Wireshark</span>
+                            <span class="skill-pill pill-blue">Packet Tracer</span>
                         </div>
                     </div>
 
-                    <!-- Routing Protocols -->
-                    <div class="skill-category-card">
+                    <!-- ITIL and Ticketing -->
+                    <div class="skill-category-card" data-category="support">
                         <div class="card-accent"></div>
                         <div class="card-header">
-                            <i data-lucide="git-branch" class="cat-icon text-green"></i>
-                            <h3>Routing Protocols</h3>
+                            <i data-lucide="ticket" class="cat-icon text-green"></i>
+                            <h3>ITIL &amp; Ticketing</h3>
                         </div>
-                        <div class="skills-list">
-                            <div class="skill-item">
-                                <div class="skill-meta"><span>OSPF (Open Shortest Path First)</span><span class="skill-percent">85%</span></div>
-                                <div class="skill-bar"><div class="skill-progress" style="--width: 85%; background: var(--neon-green);"></div></div>
-                            </div>
-                            <div class="skill-item">
-                                <div class="skill-meta"><span>EIGRP Fundamentals</span><span class="skill-percent">80%</span></div>
-                                <div class="skill-bar"><div class="skill-progress" style="--width: 80%; background: var(--neon-green);"></div></div>
-                            </div>
-                            <div class="skill-item">
-                                <div class="skill-meta"><span>RIP (Routing Information Protocol)</span><span class="skill-percent">85%</span></div>
-                                <div class="skill-bar"><div class="skill-progress" style="--width: 85%; background: var(--neon-green);"></div></div>
-                            </div>
+                        <p class="skill-cat-summary">Structured incident lifecycle handling, multi-tier escalation, and SLA compliance.</p>
+                        <div class="skill-pills">
+                            <span class="skill-pill pill-green">Incident Management</span>
+                            <span class="skill-pill pill-green">Request Management</span>
+                            <span class="skill-pill pill-green">Change Management</span>
+                            <span class="skill-pill pill-green">Problem Management</span>
+                            <span class="skill-pill pill-green">Ticket Creation &amp; Escalation</span>
+                            <span class="skill-pill pill-green">SLA Management</span>
                         </div>
                     </div>
 
-                    <!-- Linux -->
-                    <div class="skill-category-card">
+                    <!-- System Administration -->
+                    <div class="skill-category-card" data-category="systems">
+                        <div class="card-accent"></div>
+                        <div class="card-header">
+                            <i data-lucide="settings" class="cat-icon text-purple"></i>
+                            <h3>System Administration</h3>
+                        </div>
+                        <p class="skill-cat-summary">OS configuration, user privilege management, patching, and peripheral networking.</p>
+                        <div class="skill-pills">
+                            <span class="skill-pill pill-purple">Windows Administration</span>
+                            <span class="skill-pill pill-purple">User Permissions</span>
+                            <span class="skill-pill pill-purple">System Configuration</span>
+                            <span class="skill-pill pill-purple">System Updates</span>
+                            <span class="skill-pill pill-purple">Printer Installation</span>
+                            <span class="skill-pill pill-purple">Network Printer Troubleshooting</span>
+                        </div>
+                    </div>
+
+                    <!-- End-User Support -->
+                    <div class="skill-category-card" data-category="support">
+                        <div class="card-accent"></div>
+                        <div class="card-header">
+                            <i data-lucide="headphones" class="cat-icon text-blue"></i>
+                            <h3>End-User Support</h3>
+                        </div>
+                        <p class="skill-cat-summary">Frontline hardware, OS, remote diagnostics, and user account access support.</p>
+                        <div class="skill-pills">
+                            <span class="skill-pill pill-blue">Desktop &amp; Laptop Troubleshooting</span>
+                            <span class="skill-pill pill-blue">Windows OS &amp; App Support</span>
+                            <span class="skill-pill pill-blue">Software Installation</span>
+                            <span class="skill-pill pill-blue">Remote Assistance</span>
+                            <span class="skill-pill pill-blue">Password Reset &amp; Account Access</span>
+                        </div>
+                    </div>
+
+                    <!-- Virtualization & Backup/Recovery -->
+                    <div class="skill-category-card" data-category="systems">
+                        <div class="card-accent"></div>
+                        <div class="card-header">
+                            <i data-lucide="layers" class="cat-icon text-green"></i>
+                            <h3>Virtualization &amp; Recovery</h3>
+                        </div>
+                        <p class="skill-cat-summary">Lab/enterprise virtualization platforms and business continuity restore operations.</p>
+                        <div class="skill-pills">
+                            <span class="skill-pill pill-green">VMware Workstation</span>
+                            <span class="skill-pill pill-green">VMware Workspace ONE</span>
+                            <span class="skill-pill pill-green">Hyper-V</span>
+                            <span class="skill-pill pill-green">Data Backup</span>
+                            <span class="skill-pill pill-green">Restore Support</span>
+                            <span class="skill-pill pill-green">System Recovery</span>
+                        </div>
+                    </div>
+
+                    <!-- Linux, AWS & SQL -->
+                    <div class="skill-category-card" data-category="systems">
                         <div class="card-accent"></div>
                         <div class="card-header">
                             <i data-lucide="terminal" class="cat-icon text-purple"></i>
-                            <h3>Linux OS</h3>
+                            <h3>Linux, Cloud &amp; Databases</h3>
                         </div>
-                        <div class="skills-list">
-                            <div class="skill-item">
-                                <div class="skill-meta"><span>Linux Fundamentals &amp; File System</span><span class="skill-percent">90%</span></div>
-                                <div class="skill-bar"><div class="skill-progress" style="--width: 90%; background: var(--neon-purple);"></div></div>
-                            </div>
-                            <div class="skill-item">
-                                <div class="skill-meta"><span>Permissions &amp; User Management</span><span class="skill-percent">85%</span></div>
-                                <div class="skill-bar"><div class="skill-progress" style="--width: 85%; background: var(--neon-purple);"></div></div>
-                            </div>
-                            <div class="skill-item">
-                                <div class="skill-meta"><span>System Monitoring (top, ps, df, free)</span><span class="skill-percent">90%</span></div>
-                                <div class="skill-bar"><div class="skill-progress" style="--width: 90%; background: var(--neon-purple);"></div></div>
-                            </div>
+                        <p class="skill-cat-summary">Command-line foundations, AWS security primitives, and relational database querying.</p>
+                        <div class="skill-pills">
+                            <span class="skill-pill pill-purple">Linux Fundamentals</span>
+                            <span class="skill-pill pill-purple">AWS IAM</span>
+                            <span class="skill-pill pill-purple">AWS S3</span>
+                            <span class="skill-pill pill-purple">AWS EC2</span>
+                            <span class="skill-pill pill-purple">SQL</span>
                         </div>
                     </div>
 
-                    <!-- Cyber Security -->
-                    <div class="skill-category-card">
+                    <!-- Tools Matrix -->
+                    <div class="skill-category-card" data-category="security">
                         <div class="card-accent"></div>
                         <div class="card-header">
-                            <i data-lucide="shield-check" class="cat-icon text-red"></i>
-                            <h3>Cyber Security</h3>
-                        </div>
-                        <div class="skills-list">
-                            <div class="skill-item">
-                                <div class="skill-meta"><span>CIA Triad &amp; Cyber Kill Chain</span><span class="skill-percent">90%</span></div>
-                                <div class="skill-bar"><div class="skill-progress" style="--width: 90%; background: var(--cyber-red);"></div></div>
-                            </div>
-                            <div class="skill-item">
-                                <div class="skill-meta"><span>IDS/IPS &amp; Firewall Rules</span><span class="skill-percent">80%</span></div>
-                                <div class="skill-bar"><div class="skill-progress" style="--width: 80%; background: var(--cyber-red);"></div></div>
-                            </div>
-                            <div class="skill-item">
-                                <div class="skill-meta"><span>Attack Vectors (Phishing, MITM, DDoS)</span><span class="skill-percent">85%</span></div>
-                                <div class="skill-bar"><div class="skill-progress" style="--width: 85%; background: var(--cyber-red);"></div></div>
-                            </div>
-                            <div class="skill-item">
-                                <div class="skill-meta"><span>Web Vulnerabilities (SQLi, XSS)</span><span class="skill-percent">75%</span></div>
-                                <div class="skill-bar"><div class="skill-progress" style="--width: 75%; background: var(--cyber-red);"></div></div>
-                            </div>
-                            <div class="skill-item">
-                                <div class="skill-meta"><span>Symmetric &amp; Asymmetric Encryption</span><span class="skill-percent">85%</span></div>
-                                <div class="skill-bar"><div class="skill-progress" style="--width: 85%; background: var(--cyber-red);"></div></div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- SOC & SIEM -->
-                    <div class="skill-category-card">
-                        <div class="card-accent"></div>
-                        <div class="card-header">
-                            <i data-lucide="eye" class="cat-icon text-blue"></i>
-                            <h3>SOC &amp; SIEM</h3>
-                        </div>
-                        <div class="skills-list">
-                            <div class="skill-item">
-                                <div class="skill-meta"><span>SIEM Fundamentals (Splunk Architecture)</span><span class="skill-percent">80%</span></div>
-                                <div class="skill-bar"><div class="skill-progress" style="--width: 80%; background: var(--electric-blue);"></div></div>
-                            </div>
-                            <div class="skill-item">
-                                <div class="skill-meta"><span>Forwarder, Indexer, Search Head</span><span class="skill-percent">75%</span></div>
-                                <div class="skill-bar"><div class="skill-progress" style="--width: 75%; background: var(--electric-blue);"></div></div>
-                            </div>
-                            <div class="skill-item">
-                                <div class="skill-meta"><span>Windows Security Event ID Monitoring</span><span class="skill-percent">80%</span></div>
-                                <div class="skill-bar"><div class="skill-progress" style="--width: 80%; background: var(--electric-blue);"></div></div>
-                            </div>
-                            <div class="skill-item">
-                                <div class="skill-meta"><span>Alert Monitoring &amp; Incident Basics</span><span class="skill-percent">80%</span></div>
-                                <div class="skill-bar"><div class="skill-progress" style="--width: 80%; background: var(--electric-blue);"></div></div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Tools -->
-                    <div class="skill-category-card">
-                        <div class="card-accent"></div>
-                        <div class="card-header">
-                            <i data-lucide="sliders" class="cat-icon text-green"></i>
-                            <h3>Tools Matrix</h3>
+                            <i data-lucide="wrench" class="cat-icon text-green"></i>
+                            <h3>Security &amp; IT Tools Matrix</h3>
                         </div>
                         <div class="tools-grid-icons">
                             <div class="tool-icon-box" title="Wireshark">
                                 <i data-lucide="activity" class="text-blue"></i>
                                 <span>Wireshark</span>
                             </div>
-                            <div class="tool-icon-box" title="Splunk">
+                            <div class="tool-icon-box" title="Splunk (SIEM)">
                                 <i data-lucide="bar-chart-3" class="text-green"></i>
-                                <span>Splunk</span>
-                            </div>
-                            <div class="tool-icon-box" title="Kali Linux">
-                                <i data-lucide="skull" class="text-red"></i>
-                                <span>Kali Linux</span>
+                                <span>Splunk SIEM</span>
                             </div>
                             <div class="tool-icon-box" title="Nmap">
                                 <i data-lucide="radar" class="text-purple"></i>
                                 <span>Nmap</span>
                             </div>
-                            <div class="tool-icon-box" title="Burp Suite">
-                                <i data-lucide="cookie" class="text-blue"></i>
-                                <span>Burp Suite</span>
-                            </div>
-                            <div class="tool-icon-box" title="Metasploit">
-                                <i data-lucide="bomb" class="text-red"></i>
-                                <span>Metasploit</span>
+                            <div class="tool-icon-box" title="Kali Linux">
+                                <i data-lucide="terminal-square" class="text-red"></i>
+                                <span>Kali Linux</span>
                             </div>
                             <div class="tool-icon-box" title="Packet Tracer">
-                                <i data-lucide="cable" class="text-green"></i>
+                                <i data-lucide="cable" class="text-blue"></i>
                                 <span>Packet Tracer</span>
+                            </div>
+                            <div class="tool-icon-box" title="VMware Workstation">
+                                <i data-lucide="box" class="text-green"></i>
+                                <span>VMware</span>
+                            </div>
+                            <div class="tool-icon-box" title="Hyper-V">
+                                <i data-lucide="server" class="text-purple"></i>
+                                <span>Hyper-V</span>
+                            </div>
+                            <div class="tool-icon-box" title="AWS Security">
+                                <i data-lucide="cloud-cog" class="text-blue"></i>
+                                <span>AWS Cloud</span>
                             </div>
                         </div>
                     </div>
@@ -414,71 +440,173 @@
             </div>
         </section>
 
-        <!-- PROJECT SECTION -->
-        <section id="project" class="project-section sec-padding">
+        <!-- 4. WORK EXPERIENCE SECTION -->
+        <section id="experience" class="experience-section sec-padding">
             <div class="container">
                 <div class="section-header center-align">
-                    <h2 class="section-title text-glitch" data-text="FEATURED PROJECT">FEATURED PROJECT</h2>
-                    <p class="section-subtitle-text">Hands-On Cybersecurity Investigation &amp; Analysis</p>
+                    <h2 class="section-title" data-text="WORK EXPERIENCE">WORK EXPERIENCE</h2>
+                    <p class="section-subtitle-text">Production IT Support Operations &amp; Transferable SOC Capabilities</p>
                     <div class="title-underline"></div>
                 </div>
-                
-                <div class="project-card">
+
+                <div class="experience-layout">
+                    <article class="experience-card">
+                        <div class="experience-card-accent"></div>
+                        <div class="experience-header">
+                            <div class="experience-role-block">
+                                <span class="training-badge">CURRENT ROLE &bull; FULL-TIME</span>
+                                <h3>Technical Support Engineer</h3>
+                                <p class="experience-company">
+                                    Nabla Infotech Pvt. Ltd. <span class="company-payroll">(Payroll: Evision Technolab Pvt. Ltd.)</span> &bull; Pune, Maharashtra
+                                </p>
+                            </div>
+                            <div class="experience-period">
+                                <i data-lucide="calendar"></i>
+                                <span>May 2025 &ndash; Present</span>
+                            </div>
+                        </div>
+
+                        <p class="experience-intro">
+                            Delivering frontline technical troubleshooting, network connectivity resolution, account access support, and ITIL-aligned ticket management in a fast-paced SLA-driven service environment.
+                        </p>
+
+                        <ul class="training-bullets experience-bullets">
+                            <li>
+                                <i data-lucide="check" class="bullet-check"></i>
+                                <span>Provide technical support to customers across phone, email, chat, and remote assistance channels.</span>
+                            </li>
+                            <li>
+                                <i data-lucide="check" class="bullet-check"></i>
+                                <span>Troubleshoot hardware, software, and Windows operating system issues; diagnose and resolve LAN, Wi-Fi, and internet connectivity problems.</span>
+                            </li>
+                            <li>
+                                <i data-lucide="check" class="bullet-check"></i>
+                                <span>Install, configure, and maintain computer systems, software, and applications; execute system updates and configuration tasks.</span>
+                            </li>
+                            <li>
+                                <i data-lucide="check" class="bullet-check"></i>
+                                <span>Assist users with password resets, login issues, and account access permissions.</span>
+                            </li>
+                            <li>
+                                <i data-lucide="check" class="bullet-check"></i>
+                                <span>Create, update, and manage support tickets using ticketing tools; monitor reported issues and follow up with users until resolution.</span>
+                            </li>
+                            <li>
+                                <i data-lucide="check" class="bullet-check"></i>
+                                <span>Escalate complex technical issues to senior engineers or specialized support teams with clear diagnostic notes.</span>
+                            </li>
+                            <li>
+                                <i data-lucide="check" class="bullet-check"></i>
+                                <span>Maintain thorough documentation of technical issues, solutions, and support activities.</span>
+                            </li>
+                            <li>
+                                <i data-lucide="check" class="bullet-check"></i>
+                                <span>Deliver professional customer service while consistently meeting SLA deadlines.</span>
+                            </li>
+                        </ul>
+                    </article>
+
+                    <!-- Transferable Skills Bridge: Technical Support -> SOC Analyst L1 -->
+                    <aside class="transferable-panel" aria-label="Transferable skills for SOC Analyst L1">
+                        <div class="transferable-header">
+                            <i data-lucide="shield-alert" class="text-blue"></i>
+                            <h3>How My IT Support Experience Translates to SOC L1</h3>
+                        </div>
+                        <div class="transferable-grid">
+                            <div class="transferable-item">
+                                <span class="transfer-from">ITIL Incident &amp; Problem Management</span>
+                                <span class="transfer-arrow">&rarr;</span>
+                                <span class="transfer-to">Alert Triage, Case Tracking &amp; L2 Escalation</span>
+                            </div>
+                            <div class="transferable-item">
+                                <span class="transfer-from">Password Resets &amp; Account Access</span>
+                                <span class="transfer-arrow">&rarr;</span>
+                                <span class="transfer-to">IAM Hygiene &amp; Suspicious Login Verification</span>
+                            </div>
+                            <div class="transferable-item">
+                                <span class="transfer-from">LAN, Wi-Fi &amp; Windows Diagnostics</span>
+                                <span class="transfer-arrow">&rarr;</span>
+                                <span class="transfer-to">Endpoint &amp; Network Anomaly Investigation</span>
+                            </div>
+                            <div class="transferable-item">
+                                <span class="transfer-from">SLA Compliance &amp; 24/7 Shift Readiness</span>
+                                <span class="transfer-arrow">&rarr;</span>
+                                <span class="transfer-to">Continuous Security Monitoring Discipline</span>
+                            </div>
+                        </div>
+                    </aside>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. PROJECTS SECTION -->
+        <section id="projects" class="project-section sec-padding">
+            <div class="container">
+                <div class="section-header center-align">
+                    <h2 class="section-title" data-text="CYBERSECURITY PROJECTS">CYBERSECURITY PROJECTS</h2>
+                    <p class="section-subtitle-text">Hands-On Labs in Packet Analysis, Web App Security &amp; Cloud Hardening</p>
+                    <div class="title-underline"></div>
+                </div>
+
+                <!-- PROJECT 1: WIRESHARK -->
+                <article class="project-card">
                     <div class="project-card-glow"></div>
                     <div class="project-grid">
                         <div class="project-info">
-                            <div class="project-tag">Case Study: Network Analysis</div>
+                            <div class="project-tag">Network Analysis &bull; Wireshark</div>
                             <h3 class="project-title">Network Traffic Monitoring using Wireshark</h3>
                             <p class="project-desc">
-                                Captured and analyzed live network packets using Wireshark to monitor real-time traffic behavior. Applied display filters for DNS, HTTP, and ICMP protocols to isolate and inspect specific traffic streams. Examined source and destination IP addresses, TTL values, and packet flags to understand traffic patterns. Identified DNS resolution failures and connectivity anomalies through packet-level inspection.
+                                Captured and analyzed live packets using Wireshark to monitor real-time traffic behavior, isolate protocol streams, and pinpoint DNS resolution failures and connectivity anomalies.
                             </p>
-                            
+
                             <h4 class="highlights-title"><i data-lucide="check-circle" class="title-icon"></i> Key Project Highlights</h4>
                             <ul class="project-highlights">
-                                <li><span>Live packet capture and analysis on localized nodes.</span></li>
-                                <li><span>DNS, HTTP, and ICMP traffic filtering and isolation.</span></li>
-                                <li><span>Detailed Source and Destination IP mapping.</span></li>
-                                <li><span>Time-to-Live (TTL) and TCP flag integrity checks.</span></li>
-                                <li><span>DNS resolution failure diagnostic tracing.</span></li>
-                                <li><span>Practical exposure to network troubleshooting and anomalies.</span></li>
+                                <li><span>Captured and analyzed live network packets to observe real-time host communication.</span></li>
+                                <li><span>Applied DNS, HTTP, and ICMP display filters to isolate targeted traffic streams.</span></li>
+                                <li><span>Identified DNS resolution failures and network connectivity anomalies.</span></li>
+                                <li><span>Inspected packet headers, source/destination IPs, and protocol behavior.</span></li>
                             </ul>
-                            
+
+                            <div class="project-tech-tags">
+                                <span>Wireshark</span><span>TCP/IP</span><span>DNS</span><span>HTTP</span><span>ICMP</span>
+                            </div>
+
                             <div class="project-actions">
-                                <button class="btn btn-primary" id="openProjectDetails">
+                                <button type="button" class="btn btn-primary" id="openProjectDetails">
                                     <i data-lucide="external-link"></i> View Project Details
                                 </button>
                             </div>
                         </div>
-                        
+
                         <div class="project-visualization">
                             <div class="visualization-title">
-                                <i data-lucide="activity"></i> LIVE TRAFFIC SIMULATION (TCP/DNS/ICMP)
+                                <i data-lucide="activity"></i> LIVE PACKET INSPECTION SIMULATION (DNS / HTTP / ICMP)
                             </div>
-                            
+
                             <!-- Interactive Packet Diagram -->
                             <div class="packet-flow-diagram">
                                 <div class="node-server client-node">
                                     <i data-lucide="laptop" class="node-icon"></i>
-                                    <span>Client PC</span>
+                                    <span>Client Host</span>
                                     <span class="ip-address">192.168.1.45</span>
                                 </div>
-                                
+
                                 <div class="flow-lines-wrapper">
                                     <div class="flow-line" id="flowLine"></div>
                                     <div class="packet-particle" id="packetParticle">DNS</div>
                                     <div class="firewall-shield">
                                         <i data-lucide="shield" class="shield-icon"></i>
-                                        <span class="fw-text">IPS/FW</span>
+                                        <span class="fw-text">MONITOR</span>
                                     </div>
                                 </div>
-                                
+
                                 <div class="node-server dest-node">
                                     <i data-lucide="server" class="node-icon"></i>
                                     <span>Gateway / DNS</span>
                                     <span class="ip-address">8.8.8.8</span>
                                 </div>
                             </div>
-                            
+
                             <!-- Captured Logs Window -->
                             <div class="wireshark-stream-logs">
                                 <div class="stream-header">
@@ -494,147 +622,153 @@
                             </div>
                         </div>
                     </div>
-                </div>
+                </article>
 
                 <!-- PROJECT 2: WEB APPLICATION PENETRATION TESTING LAB -->
-                <div class="project-card" style="margin-top: 40px;">
+                <article class="project-card" style="margin-top: 40px;">
                     <div class="project-card-glow pentest-glow"></div>
                     <div class="project-grid">
                         <div class="project-info">
-                            <div class="project-tag">Security Lab: Pentesting</div>
+                            <div class="project-tag">Security Lab &bull; Kali Linux &amp; DVWA</div>
                             <h3 class="project-title">Web Application Penetration Testing Lab</h3>
                             <p class="project-desc">
-                                Built a controlled web application security testing environment using Kali Linux and DVWA to analyze web application protocols and mitigate vulnerabilities.
+                                Built an isolated Kali Linux and Damn Vulnerable Web Application (DVWA) lab to practice reconnaissance, port scanning, and identifying OWASP Top 10 web vulnerabilities.
                             </p>
-                            
+
                             <h4 class="highlights-title"><i data-lucide="check-circle" class="title-icon"></i> Key Project Highlights</h4>
                             <ul class="project-highlights">
-                                <li><span>Built a controlled web application security testing environment using Kali Linux and DVWA.</span></li>
-                                <li><span>Performed reconnaissance, host discovery, port scanning, and service enumeration using Nmap.</span></li>
-                                <li><span>Intercepted and analyzed HTTP requests and responses using Burp Suite.</span></li>
-                                <li><span>Practiced identifying common web vulnerabilities including SQL Injection, XSS, CSRF, and SSRF in a controlled lab.</span></li>
-                                <li><span>Analyzed security impact and documented findings with recommended mitigation approaches.</span></li>
+                                <li><span>Built a controlled Kali Linux and DVWA security testing lab environment.</span></li>
+                                <li><span>Performed reconnaissance and port scanning with Nmap to map open services.</span></li>
+                                <li><span>Practiced identifying SQL Injection (SQLi), Cross-Site Scripting (XSS), CSRF, and SSRF.</span></li>
+                                <li><span>Analyzed vulnerability impact and remediation controls aligned with OWASP Top 10.</span></li>
                             </ul>
-                            
+
+                            <div class="project-tech-tags">
+                                <span>Kali Linux</span><span>DVWA</span><span>Nmap</span><span>OWASP Top 10</span>
+                            </div>
+
                             <div class="project-actions">
-                                <button class="btn btn-primary" id="openPentestDetails">
+                                <button type="button" class="btn btn-primary" id="openPentestDetails">
                                     <i data-lucide="external-link"></i> View Lab Details
                                 </button>
                             </div>
                         </div>
-                        
+
                         <div class="project-visualization">
                             <div class="visualization-title">
-                                <i data-lucide="terminal"></i> INTERACTIVE EXPLOIT SCANNER &amp; ATTACK VECTOR SIMULATOR
+                                <i data-lucide="terminal"></i> KALI LINUX &amp; DVWA VULNERABILITY LAB SIMULATOR
                             </div>
-                            
-                            <!-- Exploit Selection controls -->
+
+                            <!-- Vulnerability Selection controls -->
                             <div class="exploit-simulator-controls">
                                 <div class="simulator-field">
-                                    <label for="vulnSelect">Select Target Vulnerability:</label>
+                                    <label for="vulnSelect">Select Vulnerability Vector:</label>
                                     <select id="vulnSelect" class="cyber-select">
                                         <option value="sqli">SQL Injection (SQLi)</option>
                                         <option value="xss">Cross-Site Scripting (XSS)</option>
+                                        <option value="csrf">Cross-Site Request Forgery (CSRF)</option>
                                         <option value="ssrf">Server-Side Request Forgery (SSRF)</option>
                                     </select>
                                 </div>
                                 <div class="simulator-field">
-                                    <label for="payloadInput">Exploit Payload:</label>
+                                    <label for="payloadInput">Test Payload:</label>
                                     <input type="text" id="payloadInput" class="cyber-input" readonly value="' UNION SELECT username, password FROM users --">
                                 </div>
-                                <button class="btn btn-primary btn-exploit" id="runExploitBtn">
-                                    <i data-lucide="shield-alert"></i> Run Exploit Attack
+                                <button type="button" class="btn btn-primary btn-exploit" id="runExploitBtn">
+                                    <i data-lucide="shield-alert"></i> Run Lab Check
                                 </button>
                             </div>
-                            
-                            <!-- Exploit Terminal Screen -->
+
+                            <!-- Terminal Screen -->
                             <div class="exploit-console-window">
                                 <div class="console-tab-header">
                                     <span class="console-dot r"></span>
                                     <span class="console-dot y"></span>
                                     <span class="console-dot g"></span>
-                                    <span class="console-tab-title">kali-terminal://dvwa-exploit</span>
+                                    <span class="console-tab-title">kali-terminal://dvwa-lab</span>
                                     <span class="console-tab-status" id="exploitStatus">IDLE</span>
                                 </div>
                                 <div class="console-output-body" id="exploitConsoleBody">
-                                    <p class="term-line text-mute">[SYSTEM] Ready. Select a vulnerability payload above and click Run Exploit.</p>
+                                    <p class="term-line text-mute">[SYSTEM] Ready. Select a vulnerability vector above and click Run Lab Check.</p>
                                 </div>
                             </div>
                         </div>
                     </div>
-                </div>
+                </article>
 
                 <!-- PROJECT 3: AWS CLOUD SECURITY FUNDAMENTALS LAB -->
-                <div class="project-card" style="margin-top: 40px;">
+                <article class="project-card" style="margin-top: 40px;">
                     <div class="project-card-glow aws-glow"></div>
                     <div class="project-grid">
                         <div class="project-info">
-                            <div class="project-tag">Cloud Lab: AWS Security</div>
+                            <div class="project-tag">Cloud Security &bull; AWS IAM / EC2 / S3</div>
                             <h3 class="project-title">AWS Cloud Security Fundamentals Lab</h3>
                             <p class="project-desc">
-                                Practiced cloud security and access management concepts inside an AWS environment to configure secure access and network controls.
+                                Configured identity access controls and hardened cloud compute and storage resources inside AWS following least-privilege security principles.
                             </p>
-                            
+
                             <h4 class="highlights-title"><i data-lucide="check-circle" class="title-icon"></i> Key Project Highlights</h4>
                             <ul class="project-highlights">
-                                <li><span>Practiced basic cloud security concepts using AWS IAM, EC2, S3, VPC, and Security Groups.</span></li>
-                                <li><span>Configured basic access control and least-privilege permissions.</span></li>
-                                <li><span>Applied basic cloud network security using Security Groups and VPC concepts.</span></li>
-                                <li><span>Practiced basic AWS security configuration and monitoring.</span></li>
-                                <li><span>Studied the AWS Shared Responsibility Model and cloud security best practices.</span></li>
+                                <li><span>Configured AWS IAM users, groups, and roles enforcing least-privilege permissions.</span></li>
+                                <li><span>Secured an Amazon EC2 instance by restricting inbound traffic via Security Groups.</span></li>
+                                <li><span>Blocked public access on an Amazon S3 bucket to prevent unintended data exposure.</span></li>
                             </ul>
-                            
+
+                            <div class="project-tech-tags">
+                                <span>AWS IAM</span><span>EC2 Security Groups</span><span>Amazon S3</span><span>Least Privilege</span>
+                            </div>
+
                             <div class="project-actions">
-                                <button class="btn btn-primary" id="openAWSDetails">
+                                <button type="button" class="btn btn-primary" id="openAWSDetails">
                                     <i data-lucide="external-link"></i> View Cloud Config
                                 </button>
                             </div>
                         </div>
-                        
+
                         <div class="project-visualization">
                             <div class="visualization-title">
                                 <i data-lucide="cloud"></i> AWS ACCESS &amp; NETWORK POLICY VISUALIZER
                             </div>
-                            
+
                             <!-- Toggles for Security Settings -->
                             <div class="aws-security-toggles">
                                 <div class="toggle-control-item">
-                                    <span>S3 Public Access Policy:</span>
+                                    <span>S3 Block Public Access:</span>
                                     <label class="aws-switch">
-                                        <input type="checkbox" id="s3PolicyToggle" checked>
+                                        <input type="checkbox" id="s3PolicyToggle" checked aria-label="Toggle S3 Block Public Access">
                                         <span class="aws-slider"></span>
                                     </label>
                                     <span class="toggle-status-txt text-green" id="s3ToggleText">BLOCK PUBLIC</span>
                                 </div>
                                 <div class="toggle-control-item">
-                                    <span>Security Group Rule (Port 22):</span>
+                                    <span>EC2 Security Group (Port 22):</span>
                                     <label class="aws-switch">
-                                        <input type="checkbox" id="sgPolicyToggle" checked>
+                                        <input type="checkbox" id="sgPolicyToggle" checked aria-label="Toggle EC2 Security Group restriction">
                                         <span class="aws-slider"></span>
                                     </label>
                                     <span class="toggle-status-txt text-green" id="sgToggleText">RESTRICTED SSH</span>
                                 </div>
                                 <div class="toggle-control-item">
-                                    <span>IAM Access Permission Policy:</span>
+                                    <span>IAM Users, Groups &amp; Roles:</span>
                                     <label class="aws-switch">
-                                        <input type="checkbox" id="iamPolicyToggle" checked>
+                                        <input type="checkbox" id="iamPolicyToggle" checked aria-label="Toggle IAM Least Privilege">
                                         <span class="aws-slider"></span>
                                     </label>
                                     <span class="toggle-status-txt text-green" id="iamToggleText">LEAST PRIVILEGE</span>
                                 </div>
                             </div>
-                            
+
                             <!-- Block diagram representing infrastructure security -->
                             <div class="aws-infrastructure-diagram">
                                 <div class="diagram-attacker-node node-disabled" id="diagramAttacker">
-                                    <i data-lucide="skull" class="attacker-icon"></i>
+                                    <i data-lucide="globe" class="attacker-icon"></i>
                                     <span>Public Internet</span>
                                 </div>
-                                
+
                                 <div class="diagram-arrow-flow" id="diagramFlow"></div>
-                                
+
                                 <div class="diagram-aws-vpc">
-                                    <div class="vpc-border-label">AWS VPC (Private Network)</div>
+                                    <div class="vpc-border-label">AWS Cloud Environment</div>
                                     <div class="vpc-resources-grid">
                                         <div class="vpc-resource-item" id="ec2ResourceNode">
                                             <i data-lucide="server" class="resource-icon"></i>
@@ -642,12 +776,12 @@
                                         </div>
                                         <div class="vpc-resource-item" id="s3ResourceNode">
                                             <i data-lucide="database" class="resource-icon"></i>
-                                            <span>S3 Storage</span>
+                                            <span>S3 Bucket</span>
                                         </div>
                                     </div>
                                 </div>
                             </div>
-                            
+
                             <!-- Overall posture display -->
                             <div class="aws-overall-security-card secure" id="awsOverallStatusCard">
                                 <i data-lucide="shield-check" class="status-shield-icon"></i>
@@ -655,35 +789,95 @@
                             </div>
                         </div>
                     </div>
-                </div>
+                </article>
             </div>
         </section>
 
-        <!-- CERTIFICATIONS SECTION -->
+        <!-- 6. CERTIFICATIONS SECTION -->
         <section id="certifications" class="certifications-section sec-padding">
             <div class="container">
                 <div class="section-header center-align">
-                    <h2 class="section-title text-glitch" data-text="CERTIFICATIONS">CERTIFICATIONS &amp; LEARNING</h2>
-                    <p class="section-subtitle-text">Professional Endorsements &amp; Continuous Learning Journey</p>
+                    <h2 class="section-title" data-text="CERTIFICATIONS">CERTIFICATIONS</h2>
+                    <p class="section-subtitle-text">Verified Credentials Listed on Resume</p>
                     <div class="title-underline"></div>
-                </div>
-                
-                <div class="certification-vault-label">
-                    <i data-lucide="lock-keyhole"></i>
-                    <span>ORIGINAL CERTIFICATE VAULT &middot; VIEW / DOWNLOAD</span>
                 </div>
 
                 <div class="certifications-grid">
 
                     <article class="cert-card">
-                        <div class="cert-card-accent border-blue"></div>
-                        <div class="cert-badge-tag"><i data-lucide="award"></i> CRITICAL</div>
+                        <div class="cert-card-accent border-red"></div>
+                        <div class="cert-badge-tag"><i data-lucide="shield"></i> OFFENSIVE &amp; DEFENSIVE SECURITY</div>
                         <div class="cert-header">
-                            <h3>Deloitte Cyber Job Simulation</h3>
-                            <span class="cert-org">Forage &bull; Practical Program</span>
+                            <h3>Certified Ethical Hacker (CEH)</h3>
+                            <span class="cert-org">Cybersecurity Credential</span>
                         </div>
                         <p class="cert-body">
-                            Investigated simulated cybersecurity incidents, analyzed web request logs for suspicious activity, and practiced enterprise remediation strategies.
+                            Foundation in ethical hacking methodologies, threat vectors, reconnaissance, vulnerability identification, and defensive countermeasures.
+                        </p>
+                        <div class="cert-verified-pill">
+                            <i data-lucide="check-circle-2"></i> Listed on Resume
+                        </div>
+                    </article>
+
+                    <article class="cert-card">
+                        <div class="cert-card-accent border-red"></div>
+                        <div class="cert-badge-tag"><i data-lucide="crosshair"></i> PENETRATION TESTING</div>
+                        <div class="cert-header">
+                            <h3>Certified Penetration Testing Professional (CPENT)</h3>
+                            <span class="cert-org">Advanced Security Credential</span>
+                        </div>
+                        <p class="cert-body">
+                            Focused on practical penetration testing techniques, network and application assessment workflows, and structured security reporting.
+                        </p>
+                        <div class="cert-verified-pill">
+                            <i data-lucide="check-circle-2"></i> Listed on Resume
+                        </div>
+                    </article>
+
+                    <article class="cert-card">
+                        <div class="cert-card-accent border-purple"></div>
+                        <div class="cert-badge-tag"><i data-lucide="network"></i> NETWORKING</div>
+                        <div class="cert-header">
+                            <h3>CCNA</h3>
+                            <span class="cert-org">Cisco Networking Foundation</span>
+                        </div>
+                        <p class="cert-body">
+                            Enterprise networking fundamentals covering IP subnetting, VLANs, switching, routing, TCP/IP, DNS, DHCP, and network diagnostics.
+                        </p>
+                        <div class="cert-actions" aria-label="CCNA certificate actions">
+                            <a class="cert-action-btn cert-view-btn" href="certificates/ccna-certificate.pdf" target="_blank" rel="noopener noreferrer">
+                                <i data-lucide="eye"></i> View Certificate
+                            </a>
+                            <a class="cert-action-btn cert-download-btn" href="certificates/ccna-certificate.pdf" download="Shreyansh_Mangave_CCNA_Certificate.pdf">
+                                <i data-lucide="download"></i> Download PDF
+                            </a>
+                        </div>
+                    </article>
+
+                    <article class="cert-card">
+                        <div class="cert-card-accent border-blue"></div>
+                        <div class="cert-badge-tag"><i data-lucide="cloud"></i> CLOUD SECURITY</div>
+                        <div class="cert-header">
+                            <h3>AWS Certified</h3>
+                            <span class="cert-org">Amazon Web Services</span>
+                        </div>
+                        <p class="cert-body">
+                            Cloud computing and security fundamentals covering AWS Identity and Access Management (IAM), EC2 Security Groups, and S3 access controls.
+                        </p>
+                        <div class="cert-verified-pill">
+                            <i data-lucide="check-circle-2"></i> Listed on Resume
+                        </div>
+                    </article>
+
+                    <article class="cert-card">
+                        <div class="cert-card-accent border-blue"></div>
+                        <div class="cert-badge-tag"><i data-lucide="briefcase"></i> SOC SIMULATION</div>
+                        <div class="cert-header">
+                            <h3>Deloitte Cyber Job Simulation</h3>
+                            <span class="cert-org">Forage</span>
+                        </div>
+                        <p class="cert-body">
+                            Completed practical cybersecurity job simulation involving incident investigation, log analysis, and security response concepts.
                         </p>
                         <div class="cert-actions" aria-label="Deloitte certificate actions">
                             <a class="cert-action-btn cert-view-btn" href="certificates/deloitte-cyber-job-simulation.pdf" target="_blank" rel="noopener noreferrer">
@@ -697,13 +891,13 @@
 
                     <article class="cert-card">
                         <div class="cert-card-accent border-green"></div>
-                        <div class="cert-badge-tag"><i data-lucide="award"></i> DATABASE</div>
+                        <div class="cert-badge-tag"><i data-lucide="database"></i> DATABASE</div>
                         <div class="cert-header">
                             <h3>SQL and Relational Databases 101</h3>
-                            <span class="cert-org">IBM Developer Skills Network / Cognitive Class</span>
+                            <span class="cert-org">IBM Developer Skills Network &bull; Jul 2025</span>
                         </div>
                         <p class="cert-body">
-                            Learned relational database design, querying using SQL, and data analysis fundamentals. Completed in July 2025.
+                            Relational database concepts, SQL querying, and structured data management fundamentals completed in July 2025.
                         </p>
                         <div class="cert-actions" aria-label="SQL certificate actions">
                             <a class="cert-action-btn cert-view-btn" href="certificates/sql-relational-databases-101.pdf" target="_blank" rel="noopener noreferrer">
@@ -717,33 +911,13 @@
 
                     <article class="cert-card">
                         <div class="cert-card-accent border-purple"></div>
-                        <div class="cert-badge-tag"><i data-lucide="award"></i> INFRASTRUCTURE</div>
-                        <div class="cert-header">
-                            <h3>CCNA</h3>
-                            <span class="cert-org">Networkers Home, Bengaluru</span>
-                        </div>
-                        <p class="cert-body">
-                            Intensive training covering enterprise networking infrastructure, IP subnetting, VLAN switches, routing protocols (OSPF, RIP, EIGRP), ACLs, and NAT.
-                        </p>
-                        <div class="cert-actions" aria-label="CCNA certificate actions">
-                            <a class="cert-action-btn cert-view-btn" href="certificates/ccna-certificate.pdf" target="_blank" rel="noopener noreferrer">
-                                <i data-lucide="eye"></i> View Certificate
-                            </a>
-                            <a class="cert-action-btn cert-download-btn" href="certificates/ccna-certificate.pdf" download="Shreyansh_Mangave_CCNA_Certificate.pdf">
-                                <i data-lucide="download"></i> Download PDF
-                            </a>
-                        </div>
-                    </article>
-
-                    <article class="cert-card">
-                        <div class="cert-card-accent border-red"></div>
-                        <div class="cert-badge-tag"><i data-lucide="award"></i> OS</div>
+                        <div class="cert-badge-tag"><i data-lucide="terminal"></i> OPERATING SYSTEM</div>
                         <div class="cert-header">
                             <h3>Linux</h3>
                             <span class="cert-org">LinkedIn Learning</span>
                         </div>
                         <p class="cert-body">
-                            Completed course focused on Linux administrative commands, user permissions, shell monitoring tools, and file system navigation.
+                            Linux fundamentals covering command-line operations, file system structure, permissions, and administrative essentials.
                         </p>
                         <div class="cert-actions" aria-label="Linux certificate actions">
                             <a class="cert-action-btn cert-view-btn" href="certificates/linux-certificate.pdf" target="_blank" rel="noopener noreferrer">
@@ -755,148 +929,152 @@
                         </div>
                     </article>
 
-                    <article class="cert-card">
-                        <div class="cert-card-accent border-blue"></div>
-                        <div class="cert-badge-tag"><i data-lucide="award"></i> CODE</div>
-                        <div class="cert-header">
-                            <h3>Python Essential Training</h3>
-                            <span class="cert-org">LinkedIn Learning</span>
-                        </div>
-                        <p class="cert-body">
-                            Learned foundational programming concepts, data structures, and script development for automation.
-                        </p>
-                        <div class="cert-actions" aria-label="Python certificate actions">
-                            <a class="cert-action-btn cert-view-btn" href="certificates/python-essential-training.pdf" target="_blank" rel="noopener noreferrer">
-                                <i data-lucide="eye"></i> View Certificate
-                            </a>
-                            <a class="cert-action-btn cert-download-btn" href="certificates/python-essential-training.pdf" download="Shreyansh_Mangave_Python_Essential_Training.pdf">
-                                <i data-lucide="download"></i> Download PDF
-                            </a>
-                        </div>
-                    </article>
                 </div>
             </div>
         </section>
 
-        <!-- EDUCATION & TRAINING SECTION -->
+        <!-- 7. EDUCATION SECTION -->
         <section id="education" class="education-section sec-padding">
             <div class="container">
-                <div class="edu-training-grid">
-                    
-                    <!-- Left: Education Timeline -->
-                    <div class="edu-column">
-                        <div class="section-header left-align">
-                            <h2 class="section-title text-glitch" data-text="EDUCATION">EDUCATION</h2>
-                            <div class="title-underline left"></div>
-                        </div>
-                        
-                        <div class="timeline">
-                            <div class="timeline-item">
-                                <div class="timeline-dot"></div>
-                                <div class="timeline-date">2023 &ndash; 2025</div>
-                                <div class="timeline-content">
-                                    <h3>Master of Computer Applications (MCA)</h3>
-                                    <span class="timeline-institution">VPIMSR, Sangli, Maharashtra</span>
-                                    <p class="timeline-desc">Focus on software engineering, network administration, databases, and core computational design.</p>
-                                </div>
-                            </div>
-                            
-                            <div class="timeline-item">
-                                <div class="timeline-dot"></div>
-                                <div class="timeline-date">2020 &ndash; 2023</div>
-                                <div class="timeline-content">
-                                    <h3>Bachelor of Science in Computer Science (B.Sc CS)</h3>
-                                    <span class="timeline-institution">Jaysingpur College, Jaysingpur, Maharashtra</span>
-                                    <p class="timeline-desc">Acquired core foundations in programming languages, computer systems, and mathematical foundations.</p>
-                                </div>
-                            </div>
+                <div class="section-header center-align">
+                    <h2 class="section-title" data-text="EDUCATION">EDUCATION</h2>
+                    <p class="section-subtitle-text">Academic Qualifications &amp; Computer Science Foundation</p>
+                    <div class="title-underline"></div>
+                </div>
+
+                <div class="education-grid">
+                    <div class="timeline-item edu-card-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <div class="timeline-date">Aug 2023 &ndash; Jul 2025</div>
+                            <h3>Master of Computer Applications (MCA)</h3>
+                            <span class="timeline-institution">VPIMSR, Sangli, Maharashtra</span>
+                            <p class="timeline-desc">Postgraduate degree in computer applications building advanced foundations in networking, operating systems, databases, and cybersecurity.</p>
                         </div>
                     </div>
-                    
-                    <!-- Right: Cyber Security Training Journey -->
-                    <div class="training-column">
-                        <div class="section-header left-align">
-                            <h2 class="section-title text-glitch" data-text="TRAINING">TRAINING JOURNEY</h2>
-                            <div class="title-underline left"></div>
+
+                    <div class="timeline-item edu-card-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <div class="timeline-date">Jul 2020 &ndash; Mar 2023 &bull; 79.8%</div>
+                            <h3>B.Sc. Computer Science</h3>
+                            <span class="timeline-institution">Jaysingpur College (Shivaji University)</span>
+                            <p class="timeline-desc">Undergraduate degree in computer science covering core programming, computer architecture, operating systems, and networking concepts.</p>
                         </div>
-                        
-                        <div class="training-card-box">
-                            <div class="training-header">
-                                <div class="training-badge">ACTIVE</div>
-                                <h3>Cyber Security Trainee</h3>
-                                <span class="training-org">Networkers Home, Bengaluru | 2025 &ndash; Present</span>
-                            </div>
-                            <div class="training-body">
-                                <p class="training-intro">
-                                    Undergoing specialized classroom and lab training to transition into network administration and SOC analyst L1 operations.
-                                </p>
-                                <ul class="training-bullets">
-                                    <li>
-                                        <i data-lucide="check" class="bullet-check"></i>
-                                        <span><strong>Networking &amp; Routing:</strong> Completed CCNA routing labs including custom VLAN configurations, NAT overrides, and protocol routing (OSPF, RIP, EIGRP).</span>
-                                    </li>
-                                    <li>
-                                        <i data-lucide="check" class="bullet-check"></i>
-                                        <span><strong>System Hardening:</strong> Practical usage of Linux utilities to verify security controls, read files, set group directories, and monitor CPU usage.</span>
-                                    </li>
-                                    <li>
-                                        <i data-lucide="check" class="bullet-check"></i>
-                                        <span><strong>Ethical Hacking Lab:</strong> Practicing key ethical hacking phases including recon (Nmap), sniffing (Wireshark), and vulnerability inspection.</span>
-                                    </li>
-                                    <li>
-                                        <i data-lucide="check" class="bullet-check"></i>
-                                        <span><strong>SOC Monitoring:</strong> Understanding Security Information and Event Management (SIEM) operations using local Splunk forwarder, query searches, and Windows event tracking.</span>
-                                    </li>
-                                </ul>
-                            </div>
+                    </div>
+
+                    <div class="timeline-item edu-card-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <div class="timeline-date">Score: 52.62%</div>
+                            <h3>Class 12 (HSC)</h3>
+                            <span class="timeline-institution">Maharashtra Board</span>
+                            <p class="timeline-desc">Higher secondary education completed under the Maharashtra State Board.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item edu-card-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <div class="timeline-date">Score: 76.80%</div>
+                            <h3>Class 10 (SSC)</h3>
+                            <span class="timeline-institution">Karnataka Secondary Education Examination Board</span>
+                            <p class="timeline-desc">Secondary school education completed under the Karnataka Secondary Education Examination Board.</p>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- CONTACT SECTION -->
+        <!-- 8. RESUME SECTION -->
+        <section id="resume" class="resume-section sec-padding">
+            <div class="container">
+                <div class="resume-showcase-card">
+                    <div class="resume-showcase-accent"></div>
+                    <div class="resume-showcase-content">
+                        <div class="resume-badge">
+                            <i data-lucide="file-check-2"></i>
+                            <span>LATEST UPDATED RESUME (PDF)</span>
+                        </div>
+                        <h2 class="resume-heading">Ready for SOC Analyst L1 &amp; Cybersecurity Opportunities</h2>
+                        <p class="resume-desc">
+                            Review or download my latest resume containing full details of my Technical Support Engineer experience at Nabla Infotech Pvt. Ltd., ITIL &amp; networking capabilities, cybersecurity projects, MCA education, and verified certifications (CEH, CPENT, CCNA, AWS).
+                        </p>
+                        <div class="resume-meta-pills">
+                            <span><i data-lucide="map-pin"></i> Pune, Maharashtra</span>
+                            <span><i data-lucide="clock"></i> Rotational &amp; 24/7 Shifts</span>
+                            <span><i data-lucide="shield"></i> SOC L1 / Cybersecurity Analyst</span>
+                        </div>
+                    </div>
+                    <div class="resume-showcase-actions">
+                        <a href="assets/Shreyansh_Mangave_Resume.pdf" download="Shreyansh_Mangave_Resume.pdf" class="btn btn-primary" id="resumeSectionDownloadBtn" aria-label="Download latest Resume PDF">
+                            <i data-lucide="download"></i> Download Resume (PDF)
+                        </a>
+                        <a href="assets/Shreyansh_Mangave_Resume.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" id="resumeSectionViewBtn" aria-label="View latest Resume PDF in a new tab">
+                            <i data-lucide="eye"></i> View Resume
+                        </a>
+                        <button type="button" class="btn btn-tertiary" id="toggleResumePreviewBtn" aria-expanded="false" aria-controls="resumeInlinePreview">
+                            <i data-lucide="panel-top-open"></i> Preview on Page
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Optional On-Page PDF Preview (collapsed by default to keep layout fast & clean) -->
+                <div class="resume-inline-preview" id="resumeInlinePreview" hidden>
+                    <div class="resume-preview-toolbar">
+                        <span><i data-lucide="file-text"></i> Shreyansh_Mangave_Resume.pdf</span>
+                        <div class="resume-preview-links">
+                            <a href="assets/Shreyansh_Mangave_Resume.pdf" target="_blank" rel="noopener noreferrer">Open Full Tab</a>
+                            <button type="button" id="closeResumePreviewBtn" aria-label="Close resume preview">Close Preview</button>
+                        </div>
+                    </div>
+                    <iframe id="resumeIframe" title="Shreyansh Shantisagar Mangave Resume PDF" class="resume-iframe" loading="lazy"></iframe>
+                </div>
+            </div>
+        </section>
+
+        <!-- 9. CONTACT SECTION -->
         <section id="contact" class="contact-section sec-padding">
             <div class="container">
                 <div class="section-header center-align">
-                    <h2 class="section-title text-glitch" data-text="GET IN TOUCH">CONTACT CONTROL</h2>
-                    <p class="section-subtitle-text">Let's Secure the Digital World Together.</p>
+                    <h2 class="section-title" data-text="CONTACT ME">CONTACT ME</h2>
+                    <p class="section-subtitle-text">Available for SOC Analyst L1, Cybersecurity Analyst &amp; Security Operations Roles</p>
                     <div class="title-underline"></div>
                 </div>
-                
+
                 <div class="contact-grid">
                     <div class="contact-info-panel">
                         <div class="opportunity-badge">
                             <span class="badge-pulse-glow"></span>
-                            <span class="opp-text">Available for Entry-Level Opportunities</span>
+                            <span class="opp-text">Open to SOC Analyst L1 &amp; Cybersecurity Roles</span>
                         </div>
-                        
+
                         <h3 class="contact-name">Shreyansh Shantisagar Mangave</h3>
                         <p class="contact-bio-short">
-                            Cyber Security Trainee &bull; SOC Analyst L1 Aspirant &bull; Network Security Enthusiast
+                            Technical Support Engineer &bull; MCA Graduate &bull; CEH &bull; CPENT &bull; CCNA &bull; AWS Certified
                         </p>
-                        
+
                         <div class="contact-details-list">
                             <div class="contact-detail-item">
                                 <i data-lucide="map-pin" class="detail-icon text-blue"></i>
                                 <div class="detail-content">
                                     <span class="detail-label">Location</span>
-                                    <span class="detail-value">Bengaluru, Karnataka, India</span>
+                                    <span class="detail-value">Pune, Maharashtra, India</span>
                                 </div>
                             </div>
-                            
+
                             <div class="contact-detail-item">
                                 <i data-lucide="mail" class="detail-icon text-green"></i>
                                 <div class="detail-content">
-                                    <span class="detail-label">Secure Email</span>
+                                    <span class="detail-label">Email</span>
                                     <a href="mailto:shreyanshmangave11@gmail.com" class="detail-value text-hover">shreyanshmangave11@gmail.com</a>
                                 </div>
                             </div>
-                            
+
                             <div class="contact-detail-item">
                                 <i data-lucide="phone" class="detail-icon text-purple"></i>
                                 <div class="detail-content">
-                                    <span class="detail-label">Communications Line</span>
+                                    <span class="detail-label">Phone</span>
                                     <a href="tel:+918308592990" class="detail-value text-hover">+91 8308592990</a>
                                 </div>
                             </div>
@@ -904,42 +1082,40 @@
                             <div class="contact-detail-item">
                                 <i data-lucide="linkedin" class="detail-icon text-blue"></i>
                                 <div class="detail-content">
-                                    <span class="detail-label">LinkedIn Grid</span>
-                                    <a href="https://linkedin.com/in/shreyansh-mangave" target="_blank" rel="noopener" class="detail-value text-hover">linkedin.com/in/shreyansh-mangave</a>
+                                    <span class="detail-label">LinkedIn</span>
+                                    <a href="https://linkedin.com/in/shreyansh-mangave" target="_blank" rel="noopener noreferrer" class="detail-value text-hover">linkedin.com/in/shreyansh-mangave</a>
                                 </div>
                             </div>
                         </div>
-                        
+
                         <div class="contact-action-buttons">
-                            <a href="#contact" class="btn btn-primary contact-cta">
-                                <i data-lucide="send"></i> Send a Message
-                            </a>
-                            <a href="https://linkedin.com/in/shreyansh-mangave" target="_blank" rel="noopener" class="btn btn-secondary contact-cta">
+                            <a href="https://linkedin.com/in/shreyansh-mangave" target="_blank" rel="noopener noreferrer" class="btn btn-secondary contact-cta">
                                 <i data-lucide="linkedin"></i> Connect on LinkedIn
                             </a>
                             <a href="assets/Shreyansh_Mangave_Resume.pdf" download="Shreyansh_Mangave_Resume.pdf" class="btn btn-tertiary contact-cta" id="resumeBtn" aria-label="Download Shreyansh Mangave resume PDF">
-                                <i data-lucide="file-text"></i> Download Resume
+                                <i data-lucide="download"></i> Download Resume (PDF)
                             </a>
-                            <span class="resume-file-status"><i data-lucide="circle-check"></i> Resume PDF ready</span>
+                            <a href="assets/Shreyansh_Mangave_Resume.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-primary contact-cta" aria-label="View Shreyansh Mangave resume PDF">
+                                <i data-lucide="eye"></i> View Resume
+                            </a>
                         </div>
                     </div>
-                    
+
                     <div class="contact-form-panel">
                         <div class="form-card-accent"></div>
                         <form id="contactForm" class="cyber-form" action="https://api.web3forms.com/submit" method="POST" novalidate>
-                            <!-- Web3Forms is GitHub Pages compatible. Replace only the placeholder below with your Web3Forms Access Key. -->
+                            <!-- Web3Forms is GitHub Pages compatible. -->
                             <input type="hidden" name="access_key" id="web3formsAccessKey" value="5f52b3c7-8ca6-48b6-a89d-b424401de57c">
-                            <input type="hidden" name="subject" value="New message from Shreyansh Mangave's Cyber Security Portfolio">
-                            <input type="hidden" name="from_name" value="Shreyansh Mangave">
+                            <input type="hidden" name="from_name" value="Shreyansh Mangave Portfolio">
                             <!-- Web3Forms honeypot: must remain unchecked and hidden. -->
                             <input type="checkbox" name="botcheck" class="form-honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
 
                             <div class="form-header">
                                 <i data-lucide="mail-check" class="form-header-icon"></i>
-                                <span>CONTACT FORM — Shreyansh</span>
+                                <span>DIRECT MESSAGE &mdash; SHREYANSH MANGAVE</span>
                             </div>
-                            <p class="form-delivery-note">Your message will be securely delivered to Shreyansh.</p>
-                            
+                            <p class="form-delivery-note">Send a message regarding SOC Analyst L1, Cybersecurity Analyst, or IT Support opportunities.</p>
+
                             <div class="form-row">
                                 <div class="input-group">
                                     <label for="formName">Your Name</label>
@@ -965,7 +1141,7 @@
                                     <label for="formSubject">Subject</label>
                                     <div class="input-wrapper">
                                         <i data-lucide="info" class="input-icon"></i>
-                                        <input type="text" id="formSubject" name="subject" required placeholder="Enter your message subject...">
+                                        <input type="text" id="formSubject" name="subject" required placeholder="e.g., SOC Analyst L1 Opportunity">
                                     </div>
                                 </div>
                             </div>
@@ -980,7 +1156,7 @@
                             </div>
 
                             <div class="form-status-msg" id="formStatus" aria-live="polite"></div>
-                            
+
                             <button type="submit" class="btn btn-primary submit-btn" id="contactSubmitBtn">
                                 <i data-lucide="send"></i> Send Secure Message
                             </button>
@@ -992,41 +1168,62 @@
 
     </main>
 
-    <!-- FLOATING TERMINAL WIDGET (Online Status) -->
+    <!-- PROJECT DETAILS MODAL -->
+    <div class="cyber-modal-backdrop" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+        <div class="cyber-modal-dialog">
+            <div class="cyber-modal-header">
+                <div>
+                    <span class="modal-tag" id="modalTag">PROJECT BRIEF</span>
+                    <h3 id="modalTitle">Project Details</h3>
+                </div>
+                <button type="button" class="modal-close-btn" id="modalCloseBtn" aria-label="Close modal">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+            <div class="cyber-modal-body" id="modalBody">
+                <!-- Populated dynamically via JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- FLOATING TERMINAL WIDGET (SOC Status) -->
     <div class="floating-widget" id="floatingWidget">
         <div class="widget-header" id="widgetHeader">
             <span class="widget-dot green"></span>
             <span class="widget-title">SOC Console</span>
-            <button class="widget-minimize" id="widgetMinimize" aria-label="Minimize widget">&minus;</button>
+            <button type="button" class="widget-minimize" id="widgetMinimize" aria-label="Minimize widget">&minus;</button>
         </div>
         <div class="widget-body" id="widgetBody">
-            <div class="widget-log-line"><span class="widget-time">[14:16:13]</span> Security Status: <span class="text-green">ONLINE</span></div>
-            <div class="widget-log-line"><span class="widget-time">[14:16:15]</span> Host: shreyansh@bengaluru-node</div>
-            <div class="widget-log-line"><span class="widget-time">[14:16:18]</span> Port 80, 443, 22: <span class="text-green">MONITORED</span></div>
-            <div class="widget-log-line"><span class="widget-time">[14:16:22]</span> Firewall: <span class="text-blue">SECURED</span></div>
+            <div class="widget-log-line"><span class="widget-time">[LIVE]</span> Status: <span class="text-green">ONLINE</span></div>
+            <div class="widget-log-line"><span class="widget-time">[HOST]</span> shreyansh@pune-node</div>
+            <div class="widget-log-line"><span class="widget-time">[ROLE]</span> Technical Support &rarr; SOC L1</div>
+            <div class="widget-log-line"><span class="widget-time">[CERTS]</span> <span class="text-blue">CEH | CPENT | CCNA | AWS</span></div>
             <div class="widget-input-wrapper">
                 <span class="widget-prompt">&gt;</span>
-                <input type="text" id="widgetInput" placeholder="Type 'help'..." aria-label="Terminal Input">
+                <input type="text" id="widgetInput" placeholder="Type 'help'..." aria-label="SOC Terminal Input">
             </div>
         </div>
     </div>
 
     <!-- FOOTER -->
     <footer class="footer">
-        <!-- Scrolling Text Marquee -->
-        <div class="marquee-wrapper">
+        <div class="marquee-wrapper" aria-hidden="true">
             <div class="marquee-content">
-                <span>SOC Analyst</span> &bull; <span>SIEM Tools</span> &bull; <span>Network Security</span> &bull; <span>Wireshark Analysis</span> &bull; <span>Splunk Monitoring</span> &bull; <span>Linux Administration</span> &bull; <span>Threat Detection</span> &bull; 
-                <span>SOC Analyst</span> &bull; <span>SIEM Tools</span> &bull; <span>Network Security</span> &bull; <span>Wireshark Analysis</span> &bull; <span>Splunk Monitoring</span> &bull; <span>Linux Administration</span> &bull; <span>Threat Detection</span> &bull;
+                <span>SOC Analyst L1</span> &bull; <span>Cybersecurity Analyst</span> &bull; <span>Splunk (SIEM)</span> &bull; <span>Wireshark Analysis</span> &bull; <span>ITIL Incident Management</span> &bull; <span>CCNA Networking</span> &bull; <span>CEH &amp; CPENT</span> &bull; <span>AWS Cloud Security</span> &bull; <span>Linux Fundamentals</span> &bull;
+                <span>SOC Analyst L1</span> &bull; <span>Cybersecurity Analyst</span> &bull; <span>Splunk (SIEM)</span> &bull; <span>Wireshark Analysis</span> &bull; <span>ITIL Incident Management</span> &bull; <span>CCNA Networking</span> &bull; <span>CEH &amp; CPENT</span> &bull; <span>AWS Cloud Security</span> &bull; <span>Linux Fundamentals</span> &bull;
             </div>
         </div>
-        
+
         <div class="footer-bottom container">
             <div class="footer-credits">
-                <p>&copy; 2026 Shreyansh Mangave. Built with passion for Cyber Security.</p>
+                <p>&copy; 2026 Shreyansh Shantisagar Mangave &bull; Pune, Maharashtra</p>
             </div>
-            <div class="footer-system-status">
-                <span class="text-mute">Node Hash:</span> <span class="footer-hash">sha256-8c29fa91a13b...</span>
+            <div class="footer-links">
+                <a href="assets/Shreyansh_Mangave_Resume.pdf" download="Shreyansh_Mangave_Resume.pdf">Download Resume</a>
+                <span>&bull;</span>
+                <a href="mailto:shreyanshmangave11@gmail.com">Email</a>
+                <span>&bull;</span>
+                <a href="https://linkedin.com/in/shreyansh-mangave" target="_blank" rel="noopener noreferrer">LinkedIn</a>
             </div>
         </div>
     </footer>
@@ -1035,7 +1232,7 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
-    
+
     <!-- Custom Scripts -->
     <script src="cyber-3d.js"></script>
     <script src="app.js"></script>
